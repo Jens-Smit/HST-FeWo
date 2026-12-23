@@ -1,0 +1,1334 @@
+openapi: 3.0.0
+info:
+  title: 'HotelManagementSystem API Documentation'
+  description: 'PMS-API für kleine Beherbergungsbetriebe: Zimmer, Buchungen (mit Doppelbuchungs-Schutz), Verfügbarkeitsprüfung, iCal-Synchronisation mit Booking.com/HomeAway sowie CMS (Posts/Kategorien). JWT-Authentifizierung über HttpOnly-Cookie (BEARER).'
+  contact:
+    name: 'Jens Smit'
+    url: 'https://github.com/Jens-Smit'
+    email: info@jenssmit.de
+  license:
+    name: 'CC BY-NC-ND 4.0'
+    url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/'
+  version: 1.0.0
+paths:
+  '/api/rooms/{id}/availability':
+    get:
+      tags:
+        - 'Hotel Rooms'
+      summary: 'Verfügbarkeit eines Zimmers prüfen'
+      description: 'Prüft die Verfügbarkeit eines spezifischen Hotelzimmers für einen bestimmten Zeitraum'
+      operationId: get_app_api_availability_checkavailability
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'UUID des Hotelzimmers'
+          required: true
+          schema:
+            type: string
+            format: uuid
+            pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+        -
+          name: start_date
+          in: query
+          description: 'Startdatum der Verfügbarkeitsprüfung (YYYY-MM-DD)'
+          required: true
+          schema:
+            type: string
+            format: date
+            example: '2026-03-15'
+        -
+          name: end_date
+          in: query
+          description: 'Enddatum der Verfügbarkeitsprüfung (YYYY-MM-DD)'
+          required: true
+          schema:
+            type: string
+            format: date
+            example: '2026-03-20'
+        -
+          name: real_time
+          in: query
+          description: 'Echtzeit-Prüfung mit externen iCal-Feeds'
+          required: false
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Verfügbarkeitsinformationen
+          content:
+            application/json:
+              schema:
+                properties:
+                  available: { type: boolean, example: true }
+                  room_id: { type: string, format: uuid }
+                  start_date: { type: string, format: date }
+                  end_date: { type: string, format: date }
+                  price_per_night: { type: number, format: float, example: 120 }
+                  total_price: { type: number, format: float, example: 600 }
+                  last_checked: { type: string, format: date-time }
+                  check_sources: { type: array, items: { type: string } }
+                  breakdown: { type: object, additionalProperties: { properties: { price: { type: number, format: float }, available: { type: boolean }, source: { type: string } }, type: object } }
+                type: object
+        '400':
+          description: 'Ungültige Anfrageparameter'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: false }
+                  error: { type: string, example: MISSING_DATES }
+                  message: { type: string, example: 'start_date and end_date query parameters required' }
+                type: object
+        '404':
+          description: 'Zimmer nicht gefunden'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: false }
+                  error: { type: string, example: ROOM_NOT_FOUND }
+                type: object
+  /api/bookings:
+    post:
+      tags:
+        - 'Hotel Bookings'
+      summary: 'Neue Buchung erstellen'
+      description: 'Erstellt eine neue Hotelbuchung mit den angegebenen Daten'
+      operationId: post_app_api_booking_create
+      requestBody:
+        description: Buchungsdaten
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - room_id
+                - start_date
+                - end_date
+                - guest_name
+                - guest_email
+              properties:
+                room_id:
+                  type: string
+                  format: uuid
+                  example: a1b2c3d4-e5f6-7890-g1h2-i3j4k5l6m7n8
+                start_date:
+                  type: string
+                  format: date
+                  example: '2026-03-15'
+                end_date:
+                  type: string
+                  format: date
+                  example: '2026-03-20'
+                guest_name:
+                  type: string
+                  example: 'Max Mustermann'
+                guest_email:
+                  type: string
+                  format: email
+                  example: max.mustermann@example.com
+                guest_phone:
+                  type: string
+                  example: '+49 123 456789'
+                  nullable: true
+              type: object
+      responses:
+        '201':
+          description: 'Buchung erfolgreich erstellt'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  booking_id: { type: string, format: uuid, example: e5f6g7h8-i9j0-k1l2-m3n4-o5p6q7r8s9t0 }
+                  booking_hash: { type: string, example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0 }
+                  total_price: { type: number, format: float, example: 600 }
+                  message: { type: string, example: 'Buchung erfolgreich erstellt. Bitte überprüfen Sie Ihre E-Mails für die Bestätigung.' }
+                type: object
+        '400':
+          description: 'Ungültige Eingabedaten'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: false }
+                  error: { type: string, example: VALIDATION_ERROR }
+                  errors: { type: object, example: { start_date: 'Das Startdatum muss ein gültiges Datum sein' } }
+                type: object
+        '409':
+          description: 'Verfügbarkeitskonflikt oder Überbuchung'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: false }
+                  error: { type: string, example: AVAILABILITY_CONFLICT }
+                  message: { type: string, example: 'Zimmer nicht verfügbar (externe Buchung existiert)' }
+                  details: { properties: { conflict_source: { type: string, example: booking_com }, conflict_dates: { type: array, items: { type: string, example: '2026-03-15' } } }, type: object }
+                  suggested_alternatives: { type: array, items: { properties: { room_id: { type: string, format: uuid }, room_name: { type: string }, price_difference: { type: string } }, type: object } }
+                type: object
+        '401':
+          description: 'Nicht autorisiert'
+  '/api/bookings/{hash}':
+    get:
+      tags:
+        - 'Hotel Bookings'
+      summary: 'Buchung nach Hash abrufen'
+      description: 'Gibt eine Buchung anhand ihres eindeutigen Hash-Wertes zurück'
+      operationId: get_app_api_booking_getbyhash
+      parameters:
+        -
+          name: hash
+          in: path
+          description: 'Eindeutiger Hash der Buchung'
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Buchung erfolgreich abgerufen'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  booking: { $ref: '#/components/schemas/Booking' }
+                type: object
+        '404':
+          description: 'Buchung nicht gefunden'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: false }
+                  error: { type: string, example: BOOKING_NOT_FOUND }
+                  message: { type: string, example: 'Buchung nicht gefunden' }
+                type: object
+    delete:
+      tags:
+        - 'Hotel Bookings'
+      summary: 'Buchung stornieren'
+      description: 'Storniert eine bestehende Buchung anhand ihres Hash-Wertes'
+      operationId: delete_app_api_booking_cancel
+      parameters:
+        -
+          name: hash
+          in: path
+          description: 'Eindeutiger Hash der Buchung'
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Buchung erfolgreich storniert'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Buchung erfolgreich storniert' }
+                type: object
+        '400':
+          description: 'Stornierung nicht möglich (z.B. zu kurzfristig)'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: false }
+                  error: { type: string, example: CANCELLATION_TOO_LATE }
+                  message: { type: string, example: 'Stornierung muss mindestens 24 Stunden vor Check-In erfolgen' }
+                type: object
+        '404':
+          description: 'Buchung nicht gefunden'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: false }
+                  error: { type: string, example: BOOKING_NOT_FOUND }
+                type: object
+  /api/rooms:
+    get:
+      tags:
+        - 'Hotel Rooms'
+      operationId: get_api_rooms_list
+      parameters:
+        -
+          name: page
+          in: query
+          description: Seitenzahl
+          schema:
+            type: integer
+            default: 1
+        -
+          name: limit
+          in: query
+          description: 'Ergebnisse pro Seite'
+          schema:
+            type: integer
+            default: 10
+        -
+          name: is_active
+          in: query
+          description: 'Filter nach Status'
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: 'Erfolgreiche Antwort mit der Zimmerliste'
+          content:
+            application/json:
+              schema:
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/Room' } }
+                  meta: { properties: { current_page: { type: integer }, items_per_page: { type: integer }, total_items: { type: integer }, total_pages: { type: integer } }, type: object }
+                type: object
+  '/api/rooms/{id}':
+    get:
+      tags:
+        - 'Hotel Rooms'
+      operationId: get_api_rooms_show
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'UUID des Zimmers'
+          required: true
+          schema:
+            type: string
+            format: uuid
+            pattern: '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+      responses:
+        '200':
+          description: Zimmerdetails
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+        '404':
+          description: 'Zimmer nicht gefunden'
+  /api/rooms/available:
+    get:
+      tags:
+        - 'Hotel Rooms'
+      operationId: get_api_rooms_available
+      parameters:
+        -
+          name: checkIn
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        -
+          name: checkOut
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        -
+          name: capacity
+          in: query
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+      responses:
+        '200':
+          description: 'Verfügbare Zimmer gefunden'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean }
+                  rooms: { type: array, items: { properties: { id: { type: string }, name: { type: string }, total_price: { type: number } }, type: object } }
+                type: object
+  /api/login:
+    post:
+      tags:
+        - Authentication
+      summary: Benutzer-Login
+      description: 'Authentifiziert einen Benutzer und gibt Access- und Refresh-Token zurück.'
+      operationId: post_api_login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+              type: object
+      responses:
+        '200':
+          description: 'Login erfolgreich'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string }
+                  user: { properties: { email: { type: string } }, type: object }
+                type: object
+        '401':
+          description: 'Ungültige Anmeldedaten'
+        '429':
+          description: 'Zu viele Login-Versuche'
+  /api/logout:
+    post:
+      tags:
+        - Authentication
+      summary: Benutzer-Logout
+      description: 'Löscht Access- und Refresh-Token-Cookies.'
+      operationId: post_api_logout
+      responses:
+        '200':
+          description: 'Logout erfolgreich'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string }
+                type: object
+  /api/register:
+    post:
+      tags:
+        - Authentication
+      summary: 'Benutzer registrieren'
+      description: 'Registriert einen neuen Benutzer mit E-Mail und Passwort.'
+      operationId: post_user_register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+              type: object
+      responses:
+        '201':
+          description: 'Benutzer erfolgreich registriert'
+        '400':
+          description: 'Fehlerhafte Eingabe'
+        '500':
+          description: Serverfehler
+  /api/password/request-reset:
+    post:
+      tags:
+        - Authentication
+      summary: 'Passwort-Reset anfordern'
+      description: 'Sendet eine E-Mail für das Zurücksetzen des Passworts.'
+      operationId: post_password_request_reset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+              type: object
+      responses:
+        '200':
+          description: 'Reset-E-Mail versendet'
+        '429':
+          description: 'Zu viele Anfragen'
+  /api/password/reset:
+    post:
+      tags:
+        - Authentication
+      summary: 'Passwort zurücksetzen'
+      description: 'Setzt das Passwort mithilfe des Tokens zurück.'
+      operationId: post_password_reset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - token
+                - newPassword
+              properties:
+                token:
+                  type: string
+                newPassword:
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: 'Passwort erfolgreich zurückgesetzt'
+        '400':
+          description: 'Ungültiger Token oder Eingabe'
+        '500':
+          description: Serverfehler
+  /api/password/change:
+    post:
+      tags:
+        - Authentication
+      summary: 'Passwort ändern'
+      description: 'Ändert das Passwort des aktuell angemeldeten Benutzers.'
+      operationId: post_password_change
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - currentPassword
+                - newPassword
+              properties:
+                currentPassword:
+                  type: string
+                newPassword:
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: 'Passwort erfolgreich geändert'
+        '400':
+          description: 'Fehlerhafte Eingabe'
+        '401':
+          description: 'Nicht authentifiziert'
+        '500':
+          description: Serverfehler
+  /api/captcha/generate:
+    get:
+      tags:
+        - Captcha
+      summary: 'Neues CAPTCHA generieren'
+      description: 'Generiert ein neues rotierbares CAPTCHA mit mehreren Bildteilen und deren Anfangsrotation. Speichert die Initialrotationen in der Session und liefert die Bildteile sowie die Startrotationen zurück.'
+      operationId: get_api_captcha_generate
+      responses:
+        '200':
+          description: 'CAPTCHA erfolgreich generiert'
+          content:
+            application/json:
+              schema:
+                properties:
+                  captchaId: { type: string, example: captcha_64c3f88a9c43d }
+                  imageParts: { type: array, items: { type: string, format: uri }, example: ['https://example.test/captcha/part1.png', 'https://example.test/captcha/part2.png', 'https://example.test/captcha/part3.png', 'https://example.test/captcha/part4.png'] }
+                  initialRotations: { type: array, items: { type: integer, example: 90 }, example: [90, 180, 270, 0] }
+                type: object
+  /api/captcha/verify:
+    post:
+      tags:
+        - Captcha
+      summary: 'CAPTCHA-Lösung verifizieren'
+      description: 'Überprüft, ob der Benutzer alle Bildteile korrekt ausgerichtet hat (Rotation = 0°).'
+      operationId: post_api_captcha_verify
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - captchaId
+                - userClicks
+              properties:
+                captchaId:
+                  type: string
+                  example: captcha_64c3f88a9c43d
+                userClicks:
+                  description: 'Anzahl der Klicks/Rotationen für jedes Bildteil.'
+                  type: array
+                  items: { type: integer, example: 2 }
+              type: object
+      responses:
+        '200':
+          description: 'CAPTCHA korrekt gelöst'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'CAPTCHA erfolgreich gelöst.' }
+                type: object
+        '400':
+          description: 'Ungültige Anfrage oder falsche CAPTCHA-Lösung'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: false }
+                  message: { type: string, example: 'Falsche CAPTCHA-Lösung.' }
+                type: object
+  /api/categories:
+    get:
+      tags:
+        - Categories
+      summary: 'Alle Kategorien abrufen'
+      operationId: get_get_categories
+      parameters:
+        -
+          name: parentId
+          in: query
+          description: 'Filter nach Parent-Kategorie ID (null für Root-Kategorien)'
+          required: false
+          schema:
+            type: integer
+            nullable: true
+      responses:
+        '200':
+          description: 'Liste aller Kategorien'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+    post:
+      tags:
+        - Categories
+      summary: 'Neue Kategorie erstellen'
+      operationId: post_create_category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                  example: Technologie
+                parentId:
+                  type: integer
+                  example: null
+                  nullable: true
+              type: object
+      responses:
+        '201':
+          description: 'Kategorie erfolgreich erstellt'
+        '400':
+          description: 'Name ist erforderlich oder Parent nicht gefunden'
+        '500':
+          description: Serverfehler
+      security:
+        -
+          bearerAuth: []
+  '/api/categories/{id}':
+    get:
+      tags:
+        - Categories
+      summary: 'Eine einzelne Kategorie nach ID abrufen'
+      operationId: get_get_category_by_id
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID der Kategorie'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Details der Kategorie'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '404':
+          description: 'Kategorie nicht gefunden'
+    put:
+      tags:
+        - Categories
+      summary: 'Kategorie aktualisieren'
+      operationId: put_update_category
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID der Kategorie'
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                  example: 'Aktualisierter Name'
+                parentId:
+                  type: integer
+                  example: 1
+                  nullable: true
+              type: object
+      responses:
+        '200':
+          description: 'Kategorie erfolgreich aktualisiert'
+        '400':
+          description: 'Ungültige Daten oder Zirkelbezug erkannt'
+        '404':
+          description: 'Kategorie nicht gefunden'
+        '500':
+          description: Serverfehler
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Categories
+      summary: 'Kategorie löschen'
+      operationId: delete_delete_category
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID der zu löschenden Kategorie'
+          required: true
+          schema:
+            type: integer
+        -
+          name: force
+          in: query
+          description: 'Löschen erzwingen (auch mit Unterkategorien/Posts)'
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: 'Kategorie gelöscht'
+        '400':
+          description: 'Kategorie hat Unterkategorien oder Posts'
+        '404':
+          description: 'Kategorie nicht gefunden'
+      security:
+        -
+          bearerAuth: []
+  '/api/categories/{id}/tree':
+    get:
+      tags:
+        - Categories
+      summary: 'Kategorie-Hierarchie abrufen'
+      operationId: get_get_category_tree
+      parameters:
+        -
+          name: id
+          in: path
+          description: "ID der Parent-Kategorie (oder 'root' für Top-Level)"
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Hierarchische Struktur der Kategorien'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  properties: { id: { type: integer }, name: { type: string }, parentId: { type: integer, nullable: true }, postCount: { type: integer }, children: { type: array, items: { type: object } } }
+                  type: object
+        '404':
+          description: 'Kategorie nicht gefunden'
+  /api/contact:
+    post:
+      tags:
+        - Kontakt
+      summary: 'Kontaktformular absenden'
+      operationId: post_api_contact_submit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+                - email
+                - subject
+                - message
+              properties:
+                name:
+                  type: string
+                  example: 'Max Mustermann'
+                email:
+                  type: string
+                  format: email
+                  example: max@example.com
+                subject:
+                  type: string
+                  example: 'Frage zum Produkt'
+                message:
+                  type: string
+                  example: 'Hallo, ich habe eine Frage...'
+              type: object
+      responses:
+        '200':
+          description: 'Kontaktanfrage erfolgreich versendet'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string, example: 'Ihre Nachricht wurde erfolgreich gesendet.' }
+                type: object
+        '400':
+          description: 'Validierungsfehler oder ungültige Daten'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string, example: Validierungsfehler }
+                  errors: { type: object, additionalProperties: { type: string } }
+                type: object
+        '500':
+          description: 'Serverfehler beim Senden der E-Mail'
+          content:
+            application/json:
+              schema:
+                properties:
+                  message: { type: string, example: 'Beim Senden der Nachricht ist ein Fehler aufgetreten.' }
+                type: object
+  /health:
+    get:
+      tags:
+        - System
+      summary: 'Health Check Endpoint'
+      description: 'Prüft die Verfügbarkeit der API und Datenbankverbindung. Wird von Load Balancers und Monitoring-Tools verwendet.'
+      operationId: get_health_check
+      responses:
+        '200':
+          description: 'System ist gesund und funktionsfähig'
+          content:
+            application/json:
+              schema:
+                properties:
+                  status: { type: string, enum: [healthy], example: healthy }
+                  timestamp: { type: string, format: date-time, example: '2024-01-15T10:30:00+00:00' }
+                  database: { type: string, enum: [connected], example: connected }
+                type: object
+        '503':
+          description: 'Service nicht verfügbar (Datenbankverbindung ausgefallen)'
+          content:
+            application/json:
+              schema:
+                properties:
+                  status: { type: string, enum: [unhealthy], example: unhealthy }
+                  timestamp: { type: string, format: date-time, example: '2024-01-15T10:30:00+00:00' }
+                  database: { type: string, enum: [disconnected], example: disconnected }
+                  error: { type: string, example: 'SQLSTATE[HY000]: General error: 2006 MySQL server has gone away' }
+                type: object
+  /api/posts:
+    get:
+      tags:
+        - Posts
+      summary: 'Alle Blogposts abrufen'
+      operationId: get_get_posts
+      parameters:
+        -
+          name: categoryId
+          in: query
+          description: 'Filter nach Kategorie ID'
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Liste aller Posts'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: App\Entity\Post
+    post:
+      tags:
+        - Posts
+      summary: 'Neuen Blogpost erstellen'
+      operationId: post_create_post
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              properties:
+                title:
+                  type: string
+                  example: 'Mein erster Post'
+                content:
+                  type: string
+                  example: 'Das ist der Inhalt'
+                categoryId:
+                  type: integer
+                  example: 1
+                titleImage:
+                  type: string
+                  format: binary
+                images:
+                  type: array
+                  items: { type: string, format: binary }
+              type: object
+      responses:
+        '201':
+          description: 'Post erfolgreich erstellt'
+        '400':
+          description: 'Titel ist erforderlich'
+        '404':
+          description: 'Kategorie nicht gefunden'
+        '500':
+          description: Serverfehler
+      security:
+        -
+          bearerAuth: []
+  '/api/posts/{slug}':
+    get:
+      tags:
+        - Posts
+      summary: 'Einen Blogpost per Slug abrufen'
+      operationId: get_get_post_by_id
+      parameters:
+        -
+          name: slug
+          in: path
+          description: 'Slug des Blogposts'
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 'Details des Blogposts'
+          content:
+            application/json:
+              schema:
+                $ref: App\Entity\Post
+        '404':
+          description: 'Post nicht gefunden'
+  /api/posts/upload:
+    post:
+      tags:
+        - Uploads
+      summary: 'Mediendatei hochladen'
+      operationId: post_upload_media
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              properties:
+                file:
+                  type: string
+                  format: binary
+              type: object
+      responses:
+        '201':
+          description: 'Upload erfolgreich, URL der Datei zurückgegeben'
+        '400':
+          description: 'Keine Datei vorhanden'
+        '500':
+          description: 'Fehler beim Upload'
+      security:
+        -
+          bearerAuth: []
+  '/api/posts/{id}':
+    post:
+      tags:
+        - Posts
+      summary: 'Blogpost aktualisieren'
+      operationId: post_update_post
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID des Posts'
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                title:
+                  type: string
+                  example: 'Aktualisierter Titel'
+                content:
+                  type: string
+                  example: 'Neuer Inhalt'
+                categoryId:
+                  type: integer
+                  example: 1
+              type: object
+      responses:
+        '200':
+          description: 'Post erfolgreich aktualisiert'
+        '400':
+          description: 'Titel ist erforderlich'
+        '403':
+          description: 'Keine Berechtigung'
+        '404':
+          description: 'Post nicht gefunden'
+        '500':
+          description: Serverfehler
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Posts
+      summary: 'Blogpost löschen'
+      operationId: delete_delete_post
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID des zu löschenden Posts'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Post gelöscht'
+        '403':
+          description: 'Keine Berechtigung'
+        '404':
+          description: 'Post nicht gefunden'
+      security:
+        -
+          bearerAuth: []
+components:
+  schemas:
+    Booking:
+      description: 'Repräsentiert eine Hotelbuchung mit allen relevanten Informationen'
+      required:
+        - id
+        - room
+        - startDate
+        - endDate
+        - guestName
+        - guestEmail
+        - totalPrice
+        - source
+        - status
+        - bookingHash
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          description: 'Eindeutige UUID der Buchung'
+          type: string
+          format: uuid
+          example: e5f6g7h8-i9j0-k1l2-m3n4-o5p6q7r8s9t0
+        room:
+          $ref: '#/components/schemas/Room2'
+        startDate:
+          description: 'Check-In Datum der Buchung'
+          type: string
+          format: date
+          example: '2026-03-15'
+        endDate:
+          description: 'Check-Out Datum der Buchung'
+          type: string
+          format: date
+          example: '2026-03-20'
+        guestName:
+          description: 'Name des Gastes'
+          type: string
+          maxLength: 200
+          example: 'Max Mustermann'
+        guestEmail:
+          description: 'E-Mail-Adresse des Gastes'
+          type: string
+          maxLength: 180
+          example: max.mustermann@example.com
+        guestPhone:
+          description: 'Telefonnummer des Gastes'
+          type: string
+          maxLength: 50
+          example: '+49 123 456789'
+          nullable: true
+        totalPrice:
+          description: 'Gesamtpreis der Buchung in Euro'
+          type: number
+          format: float
+          minimum: 0
+          example: 600
+        source:
+          description: 'Quelle der Buchung'
+          type: string
+          enum:
+            - website
+            - booking_com
+            - homeaway
+            - manual
+          example: website
+        status:
+          description: 'Status der Buchung'
+          type: string
+          enum:
+            - pending
+            - confirmed
+            - cancelled
+            - blocked
+          example: confirmed
+        externalId:
+          description: 'Externe ID von Buchungsplattformen (z.B. Booking.com Referenz)'
+          type: string
+          maxLength: 100
+          example: BKG-12345678
+          nullable: true
+        notes:
+          description: 'Zusätzliche Notizen zur Buchung'
+          type: string
+          example: 'Frühstück inklusive, Allergikerzimmer'
+          nullable: true
+        bookingHash:
+          description: 'Eindeutiger Hash zur Identifikation der Buchung (für öffentliche Links)'
+          type: string
+          maxLength: 64
+          example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+        version:
+          description: 'Optimistic Locking Counter - wird bei jedem Update erhöht'
+          type: integer
+          default: 0
+          example: 1
+        createdAt:
+          description: 'Erstellungszeitpunkt der Buchung'
+          type: string
+          format: date-time
+        updatedAt:
+          description: 'Zeitpunkt der letzten Aktualisierung der Buchung'
+          type: string
+          format: date-time
+      type: object
+    Room:
+      description: 'Repräsentiert ein Hotelzimmer mit allen relevanten Informationen'
+      required:
+        - id
+        - name
+        - slug
+        - capacity
+        - basePrice
+      properties:
+        id:
+          description: 'Eindeutige UUID des Hotelzimmers'
+          type: string
+          format: uuid
+          example: a1b2c3d4-e5f6-7890-g1h2-i3j4k5l6m7n8
+        name:
+          description: 'Name des Hotelzimmers (z.B. "Standard Zimmer")'
+          type: string
+          maxLength: 100
+          example: 'Standard Zimmer'
+        slug:
+          description: 'Eindeutiger Slug für URL-Zwecke'
+          type: string
+          maxLength: 100
+          example: standard-zimmer
+        capacity:
+          description: 'Kapazität des Zimmers (Anzahl der Gäste)'
+          type: integer
+          maximum: 20
+          minimum: 1
+          example: 2
+        basePrice:
+          description: 'Basispreis pro Nacht in Euro'
+          type: number
+          format: float
+          minimum: 0
+          example: 120
+        isActive:
+          description: 'Gibt an, ob das Zimmer aktiv ist und gebucht werden kann'
+          type: boolean
+          default: true
+          example: true
+      type: object
+    Category:
+      required:
+        - id
+        - name
+        - categories
+        - posts
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        parent:
+          nullable: true
+          oneOf:
+            -
+              $ref: '#/components/schemas/Category'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Post'
+        parentId:
+          title: 'Exponiert nur die ID des Parents, um Zirkelbezüge zu verhindern.'
+          type: integer
+          nullable: true
+      type: object
+    Room2:
+      description: 'Repräsentiert ein Hotelzimmer mit allen relevanten Informationen'
+      required:
+        - id
+        - name
+        - slug
+        - capacity
+        - basePrice
+      properties:
+        id:
+          description: 'Eindeutige UUID des Hotelzimmers'
+          type: string
+          format: uuid
+          example: a1b2c3d4-e5f6-7890-g1h2-i3j4k5l6m7n8
+        name:
+          description: 'Name des Hotelzimmers (z.B. "Standard Zimmer")'
+          type: string
+          maxLength: 100
+          example: 'Standard Zimmer'
+        slug:
+          description: 'Eindeutiger Slug für URL-Zwecke'
+          type: string
+          maxLength: 100
+          example: standard-zimmer
+        capacity:
+          description: 'Kapazität des Zimmers (Anzahl der Gäste)'
+          type: integer
+          maximum: 20
+          minimum: 1
+          example: 2
+        basePrice:
+          description: 'Basispreis pro Nacht in Euro'
+          type: number
+          format: float
+          minimum: 0
+          example: 120
+        isActive:
+          description: 'Gibt an, ob das Zimmer aktiv ist und gebucht werden kann'
+          type: boolean
+          default: true
+          example: true
+      type: object
+    Post:
+      required:
+        - id
+        - title
+        - content
+        - author
+        - createdAt
+        - category
+        - slug
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        titleImage:
+          type: string
+          nullable: true
+        images:
+          type: array
+          items:
+            type: string
+          nullable: true
+        author:
+          $ref: '#/components/schemas/User'
+        createdAt:
+          type: string
+          format: date-time
+        category:
+          $ref: '#/components/schemas/Category'
+        slug:
+          type: string
+      type: object
+    User:
+      required:
+        - id
+        - email
+        - password
+        - posts
+        - userIdentifier
+        - resetTokenPlain
+        - resetTokenValid
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+          default: []
+        password:
+          title: 'The hashed password'
+          type: string
+        resetTokenHash:
+          type: string
+          nullable: true
+        resetToken:
+          title: 'For tests / mailer: return the transient plain token if present.'
+          type: string
+          nullable: true
+        resetTokenExpiresAt:
+          type: string
+          format: date-time
+          nullable: true
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Post'
+        userIdentifier:
+          title: 'A visual identifier that represents this user.'
+          type: string
+        resetTokenPlain:
+          title: 'Set transient plain token and persist only the hash + expiry'
+          type: string
+        resetTokenValid:
+          type: boolean
+      type: object
+tags:
+  -
+    name: 'Hotel Rooms'
+  -
+    name: 'Hotel Bookings'
+  -
+    name: Authentication
+    description: Authentication
+  -
+    name: Captcha
+    description: Captcha
+  -
+    name: Categories
+    description: Categories
+  -
+    name: Kontakt
+    description: Kontakt
+  -
+    name: System
+    description: System
+  -
+    name: Posts
+    description: Posts
+  -
+    name: Uploads
+    description: Uploads
+
