@@ -1,1 +1,0 @@
-File public/swagger-ui/swagger-ui-bundle.js is too large to display (1510312 bytes). Use the download URL to fetch the content: https://raw.githubusercontent.com/Jens-Smit/HotelManagementSystem/3bb4b727ce995c4cfcddf8e656aaf85ae157c327/public/swagger-ui/swagger-ui-bundle.js (SHA: 1c6777bb0bae9ef40c0fe6aee13f15b3201e5995)
