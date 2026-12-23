@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hansestadt Stralsund FeWo – Zwei stilvolle Rückzugsorte</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Konfiguration für Farben & Typografie -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ostsee: {
+              DEFAULT: '#1B365D',
+              dark: '#12243E',
+              light: '#274B7E',
+            },
+            sand: {
+              DEFAULT: '#F9F7F2',
+              dark: '#EDE8DC',
+            },
+            bernstein: {
+              DEFAULT: '#C97A40',
+              hover: '#B26832',
+              light: '#FBF2EB',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .hero-bg {
+      background-image:
+        linear-gradient(to bottom, rgba(18, 36, 62, 0.56), rgba(18, 36, 62, 0.74)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: modalIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-sand text-slate-800 font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== 1. HEADER / NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sand-dark shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#start" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-ostsee text-white flex items-center justify-center shadow-md group-hover:bg-bernstein transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18a2 2 0 100 4 2 2 0 000-4zM5 13c0 4.418 3.134 8 7 8s7-3.582 7-8M5 13H3m16 0h2M8 9h8" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span id="brand-name" class="block font-serif font-bold text-lg sm:text-xl text-ostsee tracking-tight">Hansestadt Stralsund FeWo</span>
+            <span id="brand-subtitle" class="block text-[11px] uppercase tracking-[0.16em] text-bernstein font-semibold">Zwei stilvolle Zimmer</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-700">
+          <a href="#zimmer" class="hover:text-ostsee transition-colors">Die Zimmer</a>
+          <a href="#ausstattung" class="hover:text-ostsee transition-colors">Ausstattung</a>
+          <a href="#lage" class="hover:text-ostsee transition-colors">Lage & Tipps</a>
+          <a href="#preise" class="hover:text-ostsee transition-colors">Preise & Anfrage</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden lg:flex items-center">
+          <a href="#anfrage" class="px-5 py-2.5 rounded-xl bg-bernstein hover:bg-bernstein-hover text-white text-sm font-semibold shadow-sm hover:shadow transition-all">
+            Jetzt anfragen
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" aria-label="Menü öffnen" class="lg:hidden p-2.5 rounded-xl text-ostsee hover:bg-sand-dark transition-colors">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menü Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-sand-dark px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#zimmer" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Die Zimmer</a>
+      <a href="#ausstattung" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Ausstattung</a>
+      <a href="#lage" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Lage & Tipps</a>
+      <a href="#preise" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Preise & Anfrage</a>
+      <div class="pt-2">
+        <a href="#anfrage" class="mobile-link block text-center px-5 py-3 rounded-xl bg-bernstein text-white font-semibold shadow-sm">
+          Jetzt anfragen
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO-SECTION ==================== -->
+  <section id="start" class="hero-bg relative text-white pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-32 lg:pb-36">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-bernstein"></span>
+        <span id="hero-badge">Gleiche Kategorie • Direktbuchung ohne Portalgebühren</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight max-w-4xl mx-auto mb-5">
+        <span id="hero-title-a">Ankommen & durchatmen</span> <br class="hidden sm:inline" />
+        <span id="hero-title-b" class="italic font-medium text-sand">an der Ostsee</span>
+      </h1>
+
+      <p id="hero-text" class="text-base sm:text-lg lg:text-xl text-slate-100/95 max-w-2xl mx-auto font-light leading-relaxed mb-9">
+        Zwei stilvolle Rückzugsorte in der Hansestadt Stralsund – identisch hochwertig ausgestattet, zentral gelegen und transparent kalkuliert.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#rechner" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-bernstein hover:bg-bernstein-hover text-white font-semibold text-sm shadow-lg transition-all">
+          Preis berechnen & anfragen
+        </a>
+        <a href="#zimmer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm transition-all">
+          Alle Zimmer entdecken
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INTERAKTIVER SCHNELLBUCHUNGS-CHECK / PREISRECHNER ==================== -->
+  <section id="rechner" class="relative z-20 -mt-12 sm:-mt-16 pb-16 sm:pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl shadow-xl border border-sand-dark p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Schnellbuchungs-Check</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ostsee">Live-Preisrechner</h2>
+          </div>
+          <span id="price-badge" class="inline-flex items-center self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-bernstein-light text-bernstein text-xs font-semibold">
+            95 € / Nacht zzgl. 65 € Endreinigung pro Zimmer
+          </span>
+        </div>
+
+        <!-- Eingabefelder -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div>
+            <label for="calc-room" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Zimmerauswahl</label>
+            <select id="calc-room" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-sand/50 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee">
+              <!-- Optionen werden dynamisch aus den Zimmerdaten befüllt -->
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-checkin" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Anreise</label>
+            <input type="date" id="calc-checkin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-sand/50 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee" />
+          </div>
+
+          <div>
+            <label for="calc-checkout" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Abreise</label>
+            <input type="date" id="calc-checkout" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-sand/50 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee" />
+          </div>
+
+          <div>
+            <label for="calc-guests" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Gäste</label>
+            <select id="calc-guests" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-sand/50 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee">
+              <!-- Optionen werden dynamisch befüllt -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Fehlerhinweis bei ungültigem Datum -->
+        <div id="calc-error" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm mb-4">
+          Bitte wählen Sie ein Abreisedatum, das nach dem Anreisedatum liegt (mindestens 1 Nacht).
+        </div>
+
+        <!-- Transparente Live-Aufschlüsselung -->
+        <div id="calc-summary" class="rounded-2xl bg-sand border border-sand-dark p-5 sm:p-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+            <div class="md:col-span-2 space-y-2.5 text-sm">
+              <div class="flex justify-between text-slate-600">
+                <span id="sum-nights-label">5 Nächte × 95 € × 1 Zimmer</span>
+                <span id="sum-nights-price" class="font-medium text-slate-800">475 €</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span id="sum-cleaning-label">Einmalige Endreinigung (1 × 65 €)</span>
+                <span id="sum-cleaning-price" class="font-medium text-slate-800">65 €</span>
+              </div>
+              <div class="pt-2.5 border-t border-sand-dark flex justify-between items-baseline">
+                <span class="font-bold text-ostsee text-base">Gesamtpreis (inkl. Endreinigung)</span>
+                <span id="sum-total-price" class="font-serif font-bold text-2xl sm:text-3xl text-bernstein">540 €</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <button onclick="transferToInquiry()" class="w-full py-3.5 px-5 rounded-xl bg-ostsee hover:bg-ostsee-light text-white font-semibold text-sm shadow-sm transition-colors">
+                In Anfrage übernehmen
+              </button>
+              <p class="text-[11px] text-slate-500 text-center">
+                Unverbindliche Anfrage • Keine Kreditkarte nötig
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. DIE ZIMMER (DATENGETRIEBEN) ==================== -->
+  <section id="zimmer" class="py-16 sm:py-20 bg-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Identische Kategorie</span>
+        <h2 id="rooms-heading" class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2 mb-4">Unsere Zimmer</h2>
+        <p id="rooms-intro" class="text-slate-600 leading-relaxed">
+          Beide Einheiten bieten Ihnen die exakt gleiche Größe, die gleiche hochwertige Ausstattung und denselben fairen Preis.
+        </p>
+      </div>
+
+      <!-- Zimmerkarten werden dynamisch aus den Backend-Daten gerendert -->
+      <div id="room-cards" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. AUSSTATTUNG & HIGHLIGHTS (DATENGETRIEBEN) ==================== -->
+  <section id="ausstattung" class="py-20 bg-white border-y border-sand-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Komfort in jedem Zimmer</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2">Ausstattung & Highlights</h2>
+      </div>
+
+      <div id="highlight-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. LAGE & UMGEBUNG ==================== -->
+  <section id="lage" class="py-20 bg-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Lage & Tipps</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2 mb-4">Mitten in der Hansestadt Stralsund</h2>
+          <p class="text-slate-600 leading-relaxed mb-7">
+            Genießen Sie die UNESCO-Welterbe-Altstadt, den maritimen Hafen und die direkte Anbindung an die Insel Rügen – die wichtigsten Highlights erreichen Sie bequem zu Fuß.
+          </p>
+
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-sand-dark">
+              <span class="font-semibold text-ostsee">Alter Markt & Backstein-Rathaus</span>
+              <span class="text-sm font-semibold text-bernstein">3 Min. zu Fuß</span>
+            </div>
+            <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-sand-dark">
+              <span class="font-semibold text-ostsee">Ozeaneum & Hafeninsel</span>
+              <span class="text-sm font-semibold text-bernstein">5 Min. zu Fuß</span>
+            </div>
+            <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-sand-dark">
+              <span class="font-semibold text-ostsee">Segelschiff Gorch Fock I</span>
+              <span class="text-sm font-semibold text-bernstein">5 Min. zu Fuß</span>
+            </div>
+            <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-sand-dark">
+              <span class="font-semibold text-ostsee">Rügenbrücke & Insel Rügen</span>
+              <span class="text-sm font-semibold text-bernstein">6 Min. mit Pkw</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-ostsee p-6 sm:p-8 text-white shadow-xl">
+          <span class="text-xs uppercase tracking-widest text-sand/70 font-semibold">Orientierung</span>
+          <h3 class="font-serif text-2xl font-bold mb-5">Altstadtinsel & Strelasund</h3>
+          <svg viewBox="0 0 500 300" class="w-full h-auto rounded-2xl bg-[#132949] border border-white/10">
+            <path d="M 325 0 Q 350 150 395 300 L 500 300 L 500 0 Z" fill="#1F4B7A" opacity="0.85"/>
+            <text x="415" y="150" fill="#93C5FD" font-size="13" font-weight="600" transform="rotate(78 415 150)" letter-spacing="2">STRELASUND</text>
+            <line x1="340" y1="240" x2="500" y2="220" stroke="#EFEBE0" stroke-width="4" stroke-dasharray="6,4"/>
+            <text x="385" y="210" fill="#EFEBE0" font-size="11" font-weight="500">→ Insel Rügen</text>
+            <path d="M 40 60 L 315 60 M 60 125 L 325 125 M 50 190 L 335 190 M 120 30 L 120 270 M 220 30 L 220 270" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>
+            <circle cx="170" cy="125" r="10" fill="#C97A40"/>
+            <text x="170" y="152" fill="#F9F7F2" font-size="11" text-anchor="middle">Alter Markt</text>
+            <circle cx="315" cy="90" r="10" fill="#C97A40"/>
+            <text x="275" y="75" fill="#F9F7F2" font-size="11" text-anchor="middle">Ozeaneum</text>
+            <circle cx="220" cy="125" r="14" fill="#ffffff"/>
+            <circle cx="220" cy="125" r="7" fill="#1B365D"/>
+            <rect x="150" y="84" width="140" height="22" rx="8" fill="#ffffff"/>
+            <text x="220" y="99" fill="#1B365D" font-size="10.5" font-weight="bold" text-anchor="middle">Stralsund FeWo</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. TRANSPARENTE PREISÜBERSICHT ==================== -->
+  <section id="preise" class="py-20 bg-white border-t border-sand-dark">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Klar & Fair</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2 mb-3">Transparente Preisübersicht</h2>
+        <p class="text-slate-600 text-sm">Alle Zimmer gehören zur selben Kategorie und haben identische Konditionen.</p>
+      </div>
+
+      <div class="rounded-3xl border border-sand-dark bg-sand overflow-hidden shadow-sm">
+        <div class="divide-y divide-sand-dark">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 sm:p-6 gap-2">
+            <div>
+              <h3 class="font-bold text-ostsee">Grundpreis pro Nacht & Zimmer</h3>
+              <p id="price-base-note" class="text-xs text-slate-500">Gilt für alle Zimmer • bis 2 Gäste</p>
+            </div>
+            <span id="price-base" class="font-serif font-bold text-2xl text-ostsee shrink-0">95 €</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 sm:p-6 gap-2 bg-bernstein-light/60">
+            <div>
+              <h3 class="font-bold text-ostsee">Einmalige Endreinigung pro Zimmer</h3>
+              <p id="cleaning-note" class="text-xs text-slate-600">Wird immer zzgl. zum Übernachtungspreis berechnet</p>
+            </div>
+            <span id="cleaning-fee" class="font-serif font-bold text-2xl text-bernstein shrink-0">zzgl. 65 €</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 sm:p-6 gap-2">
+            <div>
+              <h3 class="font-bold text-ostsee">Inklusivleistungen</h3>
+              <p id="included-text" class="text-xs text-slate-500">Bettwäsche, Handtücher, WLAN, Nebenkosten (Strom, Wasser, Heizung)</p>
+            </div>
+            <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
+              Inklusive
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. KONTAKT- & BUCHUNGSANFRAGE-FORMULAR ==================== -->
+  <section id="anfrage" class="py-20 bg-sand">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl shadow-lg border border-sand-dark p-6 sm:p-10">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Unverbindlich anfragen</span>
+          <h2 class="font-serif text-3xl font-bold text-ostsee mt-1">Ihre Buchungsanfrage</h2>
+          <p class="text-sm text-slate-600 mt-2">
+            Wählen Sie oben im Rechner Ihren Zeitraum – mit einem Klick auf „In Anfrage übernehmen“ werden alle Daten direkt hier eingetragen.
+          </p>
+        </div>
+
+        <form id="contact-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Vor- und Nachname *</label>
+              <input type="text" id="f-name" required placeholder="Max Mustermann" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-sand/40 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee" />
+            </div>
+            <div>
+              <label for="f-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">E-Mail-Adresse *</label>
+              <input type="email" id="f-email" required placeholder="ihre@email.de" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-sand/40 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-room" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Gewünschtes Zimmer</label>
+              <input type="text" id="f-room" placeholder="z. B. Zimmer 1 – Hafenblick" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-sand/40 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee" />
+            </div>
+            <div>
+              <label for="f-summary" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Zeitraum & Gesamtpreis</label>
+              <input type="text" id="f-summary" placeholder="Wird automatisch aus dem Rechner übernommen" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-sand/40 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee" />
+            </div>
+          </div>
+
+          <div>
+            <label for="f-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Nachricht (optional)</label>
+            <textarea id="f-message" rows="4" placeholder="Besondere Wünsche, Anreisezeit oder Fragen..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-sand/40 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee"></textarea>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-bernstein hover:bg-bernstein-hover text-white font-semibold text-sm shadow-sm transition-colors">
+            Unverbindliche Anfrage absenden
+          </button>
+
+          <!-- Bestätigungs-Feedback ohne Reload -->
+          <div id="contact-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
+            <svg class="w-5 h-5 shrink-0 mt-0.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div>
+              <p class="font-semibold">Vielen Dank! Ihre Anfrage wurde erfolgreich erfasst.</p>
+              <p class="text-xs mt-0.5 text-emerald-700">Dies ist eine Mockup-Demo – im Live-Betrieb erhalten Sie umgehend eine persönliche Rückmeldung.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="bg-ostsee text-sand/85 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
+        <div>
+          <span id="footer-name" class="font-serif font-bold text-xl text-white">Hansestadt Stralsund FeWo</span>
+          <p id="footer-address" class="text-xs text-sand/70 mt-1">Zwei stilvolle Rückzugsorte • 18439 Hansestadt Stralsund</p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-sm">
+          <a href="#zimmer" class="hover:text-white transition-colors">Die Zimmer</a>
+          <a href="#preise" class="hover:text-white transition-colors">Preise</a>
+          <a href="#anfrage" class="hover:text-white transition-colors">Impressum</a>
+          <a href="#anfrage" class="hover:text-white transition-colors">Datenschutz</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sand/65">
+        <p id="footer-copy">© 2026 Hansestadt Stralsund FeWo – Alle Rechte vorbehalten.</p>
+        <p class="px-3 py-1 rounded-full bg-white/10 text-bernstein font-medium">
+          Zimmerdaten dynamisch aus dem Backend geladen
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DETAIL-MODAL FÜR DIE ZIMMER ==================== -->
+  <div id="room-modal" class="hidden fixed inset-0 z-50 bg-ostsee-dark/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden animate-modal max-h-[90vh] flex flex-col">
+      <div class="relative h-52 sm:h-60 bg-ostsee shrink-0">
+        <img id="modal-img" src="" alt="Zimmeransicht" class="w-full h-full object-cover" />
+        <button onclick="closeModal()" aria-label="Schließen" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 text-ostsee flex items-center justify-center shadow hover:bg-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-ostsee"></h3>
+        <p id="modal-meta" class="text-sm text-slate-500 font-medium mt-1 mb-4"></p>
+
+        <div id="modal-price" class="p-4 rounded-xl bg-bernstein-light border border-bernstein/30 text-sm text-ostsee font-semibold mb-5"></div>
+
+        <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+
+        <h4 class="font-semibold text-ostsee text-sm mb-3">Ausstattung</h4>
+        <ul id="modal-features" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-600 mb-6"></ul>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-sand-dark">
+          <button onclick="selectRoomFromModal()" class="flex-1 py-3 rounded-xl bg-bernstein hover:bg-bernstein-hover text-white font-semibold text-sm transition-colors">
+            Dieses Zimmer im Rechner wählen
+          </button>
+          <button onclick="closeModal()" class="py-3 px-6 rounded-xl bg-sand hover:bg-sand-dark text-ostsee font-semibold text-sm transition-colors">
+            Schließen
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konfiguration (optionaler API-Endpunkt) und Datenlogik -->
+  <script src="config.js"></script>
+  <script>
+    // ==================== DATENQUELLE ====================
+    // Zimmer, Preise und Ausstattungs-Freitexte werden aus dem Backend geladen.
+    // Ist in config.js ein FEWO_API_BASE gesetzt, wird zuerst die REST-API
+    // (HotelManagementSystem) unter /api/rooms abgefragt, ansonsten die lokale
+    // Datei data/rooms.json.
+    async function loadData() {
+      const apiBase = (window.FEWO_API_BASE || '').replace(/\/$/, '');
+      if (apiBase) {
+        try {
+          const res = await fetch(apiBase + '/api/rooms');
+          if (res.ok) return await res.json();
+        } catch (e) {
+          console.warn('API nicht erreichbar, Fallback auf rooms.json', e);
+        }
+      }
+      const res = await fetch('data/rooms.json');
+      return await res.json();
+    }
+
+    let DATA = null;
+    let activeModalRoom = null;
+
+    function priceOf(room) {
+      return room.pricePerNight ?? DATA.pricing.pricePerNight;
+    }
+    function cleaningOf(room) {
+      return room.cleaningFee ?? DATA.pricing.cleaningFee;
+    }
+    function eur(n) {
+      return n + ' €';
+    }
+
+    // ==================== RENDERING ====================
+    function renderProperty() {
+      const p = DATA.property;
+      document.title = p.name + ' – ' + p.subtitle;
+      document.getElementById('brand-name').textContent = p.name;
+      document.getElementById('brand-subtitle').textContent = p.subtitle;
+      document.getElementById('hero-badge').textContent = p.badge;
+      document.getElementById('hero-title-a').textContent = p.heroTitleA;
+      document.getElementById('hero-title-b').textContent = p.heroTitleB;
+      document.getElementById('hero-text').textContent = p.heroText;
+      document.getElementById('rooms-heading').textContent = 'Unsere ' + DATA.rooms.length + ' Ferienzimmer';
+      document.getElementById('rooms-intro').textContent = p.roomsIntro;
+      document.getElementById('footer-name').textContent = p.name;
+      document.getElementById('footer-address').textContent = p.subtitle + ' • ' + p.address;
+      document.getElementById('footer-copy').textContent = '© ' + new Date().getFullYear() + ' ' + p.name + ' – Alle Rechte vorbehalten.';
+    }
+
+    function renderPricing() {
+      const pr = DATA.pricing;
+      document.getElementById('price-badge').textContent =
+        eur(pr.pricePerNight) + ' / Nacht zzgl. ' + eur(pr.cleaningFee) + ' Endreinigung pro Zimmer';
+      document.getElementById('price-base').textContent = eur(pr.pricePerNight);
+      document.getElementById('price-base-note').textContent =
+        'Gilt für alle Zimmer • bis ' + pr.maxGuests + ' Gäste';
+      document.getElementById('cleaning-fee').textContent = 'zzgl. ' + eur(pr.cleaningFee);
+      document.getElementById('cleaning-note').textContent = pr.cleaningNote;
+      document.getElementById('included-text').textContent = pr.includedText;
+    }
+
+    function renderRoomCards() {
+      const container = document.getElementById('room-cards');
+      container.innerHTML = '';
+      for (const room of DATA.rooms) {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-sand-dark flex flex-col';
+        card.innerHTML = `
+          <div class="relative h-64 bg-ostsee-dark overflow-hidden">
+            <img
+              src="${room.image}"
+              onerror="this.onerror=null;this.src='${room.imageFallback}'"
+              alt="${room.title}"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/95 text-ostsee text-xs font-semibold shadow-sm">
+              ${room.category} • ${room.sizeSqm} m²
+            </span>
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col flex-grow">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h3 class="font-serif text-2xl font-bold text-ostsee">${room.title}</h3>
+            </div>
+            <p class="text-sm text-bernstein font-semibold mb-4">
+              ${eur(priceOf(room))} / Nacht zzgl. ${eur(cleaningOf(room))} einmalige Endreinigung
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">${room.shortDescription}</p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs text-slate-700 font-medium mb-6 mt-auto">
+              ${room.amenities.map(a => `<span class="flex items-center gap-2 px-3 py-2 rounded-xl bg-sand">${a}</span>`).join('')}
+            </div>
+            <button data-room="${room.id}" class="room-detail-btn w-full py-3.5 rounded-xl bg-ostsee hover:bg-ostsee-light text-white font-semibold text-sm transition-colors shadow-sm">
+              Details ansehen
+            </button>
+          </div>`;
+        container.appendChild(card);
+      }
+      container.querySelectorAll('.room-detail-btn').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.getAttribute('data-room')));
+      });
+    }
+
+    function renderHighlights() {
+      const container = document.getElementById('highlight-cards');
+      container.innerHTML = '';
+      for (const h of DATA.property.highlights) {
+        const el = document.createElement('div');
+        el.className = 'p-6 rounded-2xl bg-sand border border-sand-dark';
+        el.innerHTML = `
+          <div class="w-11 h-11 rounded-xl bg-ostsee text-white flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${h.icon}"/></svg>
+          </div>
+          <h3 class="font-bold text-ostsee mb-1.5">${h.title}</h3>
+          <p class="text-sm text-slate-600">${h.text}</p>`;
+        container.appendChild(el);
+      }
+    }
+
+    function renderCalculatorOptions() {
+      const roomSelect = document.getElementById('calc-room');
+      roomSelect.innerHTML = '';
+      for (const room of DATA.rooms) {
+        const opt = document.createElement('option');
+        opt.value = room.id;
+        opt.textContent = room.title;
+        roomSelect.appendChild(opt);
+      }
+      if (DATA.rooms.length > 1) {
+        const all = document.createElement('option');
+        all.value = 'all';
+        all.textContent = 'Alle Zimmer (zusammen)';
+        roomSelect.appendChild(all);
+      }
+
+      const guestSelect = document.getElementById('calc-guests');
+      guestSelect.innerHTML = '';
+      const maxGuests = Math.max(...DATA.rooms.map(r => r.maxGuests ?? DATA.pricing.maxGuests));
+      for (let g = 1; g <= maxGuests; g++) {
+        const opt = document.createElement('option');
+        opt.value = String(g);
+        opt.textContent = g + (g === 1 ? ' Gast' : ' Gäste');
+        if (g === Math.min(2, maxGuests)) opt.selected = true;
+        guestSelect.appendChild(opt);
+      }
+    }
+
+    // ==================== PREISRECHNER ====================
+    function selectedRooms() {
+      const choice = document.getElementById('calc-room').value;
+      if (choice === 'all') return DATA.rooms;
+      const room = DATA.rooms.find(r => r.id === choice);
+      return room ? [room] : [];
+    }
+
+    function initDates() {
+      const start = new Date();
+      start.setDate(start.getDate() + 14);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 5);
+      const toISO = (d) => d.toISOString().split('T')[0];
+      document.getElementById('calc-checkin').value = toISO(start);
+      document.getElementById('calc-checkout').value = toISO(end);
+    }
+
+    function calculatePrice() {
+      const rooms = selectedRooms();
+      const checkinVal = document.getElementById('calc-checkin').value;
+      const checkoutVal = document.getElementById('calc-checkout').value;
+
+      const checkin = new Date(checkinVal);
+      const checkout = new Date(checkoutVal);
+      const nights = Math.round((checkout - checkin) / (1000 * 60 * 60 * 24));
+
+      const errorEl = document.getElementById('calc-error');
+      const summaryEl = document.getElementById('calc-summary');
+
+      if (!checkinVal || !checkoutVal || nights < 1 || rooms.length === 0) {
+        errorEl.classList.remove('hidden');
+        summaryEl.classList.add('opacity-50', 'pointer-events-none');
+        return null;
+      }
+
+      errorEl.classList.add('hidden');
+      summaryEl.classList.remove('opacity-50', 'pointer-events-none');
+
+      const nightsTotal = nights * rooms.reduce((s, r) => s + priceOf(r), 0);
+      const cleaningTotal = rooms.reduce((s, r) => s + cleaningOf(r), 0);
+      const grandTotal = nightsTotal + cleaningTotal;
+
+      document.getElementById('sum-nights-label').textContent =
+        `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'} × ${rooms.map(r => eur(priceOf(r))).join(' + ')} × ${rooms.length} ${rooms.length === 1 ? 'Zimmer' : 'Zimmer'}`;
+      document.getElementById('sum-nights-price').textContent = eur(nightsTotal);
+      document.getElementById('sum-cleaning-label').textContent =
+        `Einmalige Endreinigung (${rooms.map(r => eur(cleaningOf(r))).join(' + ')})`;
+      document.getElementById('sum-cleaning-price').textContent = eur(cleaningTotal);
+      document.getElementById('sum-total-price').textContent = eur(grandTotal);
+
+      return { rooms, checkinVal, checkoutVal, nights, grandTotal };
+    }
+
+    function transferToInquiry() {
+      const calc = calculatePrice();
+      if (!calc) return;
+
+      const fmt = (iso) => {
+        const [y, m, d] = iso.split('-');
+        return `${d}.${m}.${y}`;
+      };
+
+      document.getElementById('f-room').value = calc.rooms.map(r => r.title).join(' & ');
+      document.getElementById('f-summary').value =
+        `${fmt(calc.checkinVal)} – ${fmt(calc.checkoutVal)} (${calc.nights} Nächte) | Gesamt: ${eur(calc.grandTotal)} inkl. Endreinigung`;
+
+      document.getElementById('anfrage').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('f-name').focus();
+    }
+
+    // ==================== MODAL ====================
+    function openModal(roomId) {
+      const room = DATA.rooms.find(r => r.id === roomId);
+      if (!room) return;
+      activeModalRoom = roomId;
+      document.getElementById('modal-img').src = room.image;
+      document.getElementById('modal-img').onerror = function () { this.onerror = null; this.src = room.imageFallback; };
+      document.getElementById('modal-title').textContent = room.title;
+      document.getElementById('modal-meta').textContent = `${room.category} • ${room.sizeSqm} m² • Max. ${room.maxGuests} Gäste`;
+      document.getElementById('modal-price').textContent =
+        `${eur(priceOf(room))} / Nacht zzgl. ${eur(cleaningOf(room))} einmalige Endreinigung`;
+      document.getElementById('modal-desc').textContent = room.description;
+      document.getElementById('modal-features').innerHTML =
+        room.features.map(f => `<li class="flex items-center gap-2"><span class="text-bernstein">✓</span> ${f}</li>`).join('');
+      document.getElementById('room-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('room-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function selectRoomFromModal() {
+      document.getElementById('calc-room').value = activeModalRoom;
+      calculatePrice();
+      closeModal();
+      document.getElementById('rechner').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==================== EVENTS ====================
+    ['calc-room', 'calc-checkin', 'calc-checkout', 'calc-guests'].forEach(id => {
+      document.getElementById(id).addEventListener('change', calculatePrice);
+    });
+
+    document.getElementById('room-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('contact-success').classList.remove('hidden');
+      this.reset();
+    });
+
+    // ==================== INIT ====================
+    (async function init() {
+      DATA = await loadData();
+      renderProperty();
+      renderPricing();
+      renderRoomCards();
+      renderHighlights();
+      renderCalculatorOptions();
+      initDates();
+      calculatePrice();
+    })();
+  </script>
+</body>
+</html>

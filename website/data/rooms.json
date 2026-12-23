@@ -1,0 +1,104 @@
+{
+  "property": {
+    "name": "Hansestadt Stralsund FeWo",
+    "subtitle": "Zwei stilvolle Zimmer",
+    "address": "18439 Hansestadt Stralsund",
+    "badge": "Gleiche Kategorie • Direktbuchung ohne Portalgebühren",
+    "heroTitleA": "Ankommen & durchatmen",
+    "heroTitleB": "an der Ostsee",
+    "heroText": "Zwei stilvolle Rückzugsorte in der Hansestadt Stralsund – identisch hochwertig ausgestattet, zentral gelegen und transparent kalkuliert.",
+    "roomsIntro": "Beide Einheiten bieten Ihnen die exakt gleiche Größe (42 m²), die gleiche hochwertige Ausstattung und denselben fairen Preis – wählen Sie einfach Ihren Lieblingsblick.",
+    "highlights": [
+      {
+        "title": "Erholsamer Schlaf",
+        "text": "Komfortables Boxspringbett (180 × 200 cm) mit hochwertiger Hotel-Bettwäsche inklusive.",
+        "icon": "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"
+      },
+      {
+        "title": "Moderne Küchenzeile",
+        "text": "Kochfeld, Kühlschrank, Kaffeemaschine, Wasserkocher und vollständiges Geschirrset.",
+        "icon": "M4 6h16M4 10h16M10 14h4M6 18h12"
+      },
+      {
+        "title": "Schnelles WLAN & TV",
+        "text": "Kostenloses Glasfaser-WLAN und moderner Smart-TV für entspannte Abende.",
+        "icon": "M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0"
+      },
+      {
+        "title": "Bad mit Regendusche",
+        "text": "Tageslichtbad mit ebenerdiger Regendusche, Föhn und flauschigen Handtüchern.",
+        "icon": "M5 13l4 4L19 7"
+      }
+    ]
+  },
+  "pricing": {
+    "currency": "EUR",
+    "pricePerNight": 95,
+    "cleaningFee": 65,
+    "maxGuests": 2,
+    "includedText": "Bettwäsche, Handtücher, WLAN, Nebenkosten (Strom, Wasser, Heizung)",
+    "cleaningNote": "Wird immer zzgl. zum Übernachtungspreis berechnet (bei beiden Zimmern 2 × 65 €)"
+  },
+  "rooms": [
+    {
+      "id": "z1",
+      "title": "Zimmer 1 – Hafenblick",
+      "category": "Kategorie A",
+      "sizeSqm": 42,
+      "maxGuests": 2,
+      "pricePerNight": 95,
+      "cleaningFee": 65,
+      "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+      "imageFallback": "https://placehold.co/900x600/1B365D/F9F7F2?text=Zimmer+1+%E2%80%93+Hafenblick",
+      "shortDescription": "Helles, modern eingerichtetes Zimmer mit freundlichem Blick Richtung Hafen. Perfekt für Paare oder Alleinreisende.",
+      "description": "Unser helles Zimmer zur Hafenseite bietet 42 m² Wohnkomfort, ein gemütliches Boxspringbett, eine moderne Küchenzeile und ein stilvolles Bad mit Regendusche.",
+      "amenities": [
+        "📐 42 m² Wohnfläche",
+        "👥 Max. 2 Gäste",
+        "🛏️ Boxspringbett",
+        "🍳 Küchenzeile",
+        "📶 Kostenloses WLAN",
+        "🚿 Regendusche"
+      ],
+      "features": [
+        "Boxspringbett (180 × 200 cm)",
+        "Voll ausgestattete Küchenzeile",
+        "Bad mit ebenerdiger Regendusche",
+        "Kostenloses Glasfaser-WLAN & TV",
+        "Bettwäsche & Handtücher inklusive",
+        "Nichtraucher-Unterkunft"
+      ],
+      "available": true
+    },
+    {
+      "id": "z2",
+      "title": "Zimmer 2 – Altstadtseite",
+      "category": "Kategorie A",
+      "sizeSqm": 42,
+      "maxGuests": 2,
+      "pricePerNight": 95,
+      "cleaningFee": 65,
+      "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+      "imageFallback": "https://placehold.co/900x600/1B365D/F9F7F2?text=Zimmer+2+%E2%80%93+Altstadtseite",
+      "shortDescription": "Ruhige Einheit zur historischen Altstadtseite mit exakt derselben Größe, identischem Komfort und liebevoller Ausstattung.",
+      "description": "Unser ruhiges Zimmer zur Altstadtseite ist baugleich und identisch ausgestattet wie Zimmer 1 – ideal für alle, die es besonders ruhig mögen.",
+      "amenities": [
+        "📐 42 m² Wohnfläche",
+        "👥 Max. 2 Gäste",
+        "🛏️ Boxspringbett",
+        "🍳 Küchenzeile",
+        "📶 Kostenloses WLAN",
+        "🚿 Regendusche"
+      ],
+      "features": [
+        "Boxspringbett (180 × 200 cm)",
+        "Voll ausgestattete Küchenzeile",
+        "Bad mit ebenerdiger Regendusche",
+        "Kostenloses Glasfaser-WLAN & TV",
+        "Bettwäsche & Handtücher inklusive",
+        "Nichtraucher-Unterkunft"
+      ],
+      "available": true
+    }
+  ]
+}
