@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hansestadt Stralsund FeWo – Zwei stilvolle Rückzugsorte</title>
+  <title>Ferienwohnungen Stralsund – Gemütliche FeWos in der Altstadt</title>
 
   <!-- Google Fonts: Playfair Display & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +47,7 @@
     .hero-bg {
       background-image:
         linear-gradient(to bottom, rgba(18, 36, 62, 0.56), rgba(18, 36, 62, 0.74)),
-        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');
+        url('images/aussicht.jpg');
       background-size: cover;
       background-position: center;
     }
@@ -76,13 +76,13 @@
           </div>
           <div class="leading-tight">
             <span id="brand-name" class="block font-serif font-bold text-lg sm:text-xl text-ostsee tracking-tight">Hansestadt Stralsund FeWo</span>
-            <span id="brand-subtitle" class="block text-[11px] uppercase tracking-[0.16em] text-bernstein font-semibold">Zwei stilvolle Zimmer</span>
+            <span id="brand-subtitle" class="block text-[11px] uppercase tracking-[0.16em] text-bernstein font-semibold">Zwei gemütliche Ferienwohnungen</span>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-700">
-          <a href="#zimmer" class="hover:text-ostsee transition-colors">Die Zimmer</a>
+          <a href="#zimmer" class="hover:text-ostsee transition-colors">Ferienwohnungen</a>
           <a href="#ausstattung" class="hover:text-ostsee transition-colors">Ausstattung</a>
           <a href="#lage" class="hover:text-ostsee transition-colors">Lage & Tipps</a>
           <a href="#preise" class="hover:text-ostsee transition-colors">Preise & Anfrage</a>
@@ -109,7 +109,7 @@
 
     <!-- Mobile Menü Dropdown -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-sand-dark px-4 pt-3 pb-6 space-y-2 shadow-lg">
-      <a href="#zimmer" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Die Zimmer</a>
+      <a href="#zimmer" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Ferienwohnungen</a>
       <a href="#ausstattung" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Ausstattung</a>
       <a href="#lage" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Lage & Tipps</a>
       <a href="#preise" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-sand hover:text-ostsee font-medium">Preise & Anfrage</a>
@@ -143,7 +143,7 @@
           Preis berechnen & anfragen
         </a>
         <a href="#zimmer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm transition-all">
-          Alle Zimmer entdecken
+          Alle Ferienwohnungen entdecken
         </a>
       </div>
     </div>
@@ -159,14 +159,14 @@
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ostsee">Live-Preisrechner</h2>
           </div>
           <span id="price-badge" class="inline-flex items-center self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-bernstein-light text-bernstein text-xs font-semibold">
-            95 € / Nacht zzgl. 65 € Endreinigung pro Zimmer
+            Saisonpreise ab 55 € / Nacht zzgl. 40 € Endreinigung
           </span>
         </div>
 
         <!-- Eingabefelder -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div>
-            <label for="calc-room" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Zimmerauswahl</label>
+            <label for="calc-room" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Ferienwohnung</label>
             <select id="calc-room" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-sand/50 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee">
               <!-- Optionen werden dynamisch aus den Zimmerdaten befüllt -->
             </select>
@@ -183,7 +183,7 @@
           </div>
 
           <div>
-            <label for="calc-guests" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Gäste</label>
+            <label for="calc-guests" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Personen</label>
             <select id="calc-guests" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-sand/50 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee">
               <!-- Optionen werden dynamisch befüllt -->
             </select>
@@ -200,8 +200,8 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div class="md:col-span-2 space-y-2.5 text-sm">
               <div class="flex justify-between text-slate-600">
-                <span id="sum-nights-label">5 Nächte × 95 € × 1 Zimmer</span>
-                <span id="sum-nights-price" class="font-medium text-slate-800">475 €</span>
+                <span id="sum-nights-label">5 Nächte × 1 Ferienwohnung (Saisonpreis)</span>
+                <span id="sum-nights-price" class="font-medium text-slate-800">–</span>
               </div>
               <div class="flex justify-between text-slate-600">
                 <span id="sum-cleaning-label">Einmalige Endreinigung (1 × 65 €)</span>
@@ -209,7 +209,7 @@
               </div>
               <div class="pt-2.5 border-t border-sand-dark flex justify-between items-baseline">
                 <span class="font-bold text-ostsee text-base">Gesamtpreis (inkl. Endreinigung)</span>
-                <span id="sum-total-price" class="font-serif font-bold text-2xl sm:text-3xl text-bernstein">540 €</span>
+                <span id="sum-total-price" class="font-serif font-bold text-2xl sm:text-3xl text-bernstein">–</span>
               </div>
             </div>
 
@@ -232,7 +232,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Identische Kategorie</span>
-        <h2 id="rooms-heading" class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2 mb-4">Unsere Zimmer</h2>
+        <h2 id="rooms-heading" class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2 mb-4">Unsere Ferienwohnungen</h2>
         <p id="rooms-intro" class="text-slate-600 leading-relaxed">
           Beide Einheiten bieten Ihnen die exakt gleiche Größe, die gleiche hochwertige Ausstattung und denselben fairen Preis.
         </p>
@@ -247,7 +247,7 @@
   <section id="ausstattung" class="py-20 bg-white border-y border-sand-dark">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Komfort in jedem Zimmer</span>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Komfort in jeder Ferienwohnung</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2">Ausstattung & Highlights</h2>
       </div>
 
@@ -260,35 +260,59 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Lage & Tipps</span>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Lage & Umgebung</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2 mb-4">Mitten in der Hansestadt Stralsund</h2>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            In einer der schönsten altertümlichen Gassen der historischen Hansestadt Stralsund, in allerbester Lage,
+            befinden sich unsere gemütlichen Ferienwohnungen. Unser Haus in der Badstüberstraße wurde im August 2012
+            nach neuesten ökologischen Baukenntnissen errichtet und bildet das Ende der mittelalterlichen Stadtmauer.
+          </p>
           <p class="text-slate-600 leading-relaxed mb-7">
-            Genießen Sie die UNESCO-Welterbe-Altstadt, den maritimen Hafen und die direkte Anbindung an die Insel Rügen – die wichtigsten Highlights erreichen Sie bequem zu Fuß.
+            Viele Sehenswürdigkeiten wie den Hafen, die gotischen Backsteinbauten oder das Ozeaneum erreichen Sie von
+            uns aus in wenigen Minuten zu Fuß. Entdecken Sie die Hansestadt und überzeugen Sie sich vom
+            mittelalterlichen Charme der fast 500 denkmalgeschützten Gebäude, die die historische Altstadt im Jahre
+            2002 zum UNESCO-Weltkulturerbe gemacht haben.
           </p>
 
           <div class="space-y-3.5">
             <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-sand-dark">
-              <span class="font-semibold text-ostsee">Alter Markt & Backstein-Rathaus</span>
-              <span class="text-sm font-semibold text-bernstein">3 Min. zu Fuß</span>
+              <span class="font-semibold text-ostsee">Hafen & gotische Backsteinbauten</span>
+              <span class="text-sm font-semibold text-bernstein">wenige Min. zu Fuß</span>
             </div>
             <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-sand-dark">
-              <span class="font-semibold text-ostsee">Ozeaneum & Hafeninsel</span>
-              <span class="text-sm font-semibold text-bernstein">5 Min. zu Fuß</span>
+              <span class="font-semibold text-ostsee">Ozeaneum & Altstadt (UNESCO)</span>
+              <span class="text-sm font-semibold text-bernstein">wenige Min. zu Fuß</span>
             </div>
             <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-sand-dark">
-              <span class="font-semibold text-ostsee">Segelschiff Gorch Fock I</span>
-              <span class="text-sm font-semibold text-bernstein">5 Min. zu Fuß</span>
+              <span class="font-semibold text-ostsee">Insel Rügen – Deutschlands sonnenreichste Insel</span>
+              <span class="text-sm font-semibold text-bernstein">ohne PKW möglich</span>
             </div>
             <div class="flex items-center justify-between p-4 rounded-xl bg-white border border-sand-dark">
-              <span class="font-semibold text-ostsee">Rügenbrücke & Insel Rügen</span>
-              <span class="text-sm font-semibold text-bernstein">6 Min. mit Pkw</span>
+              <span class="font-semibold text-ostsee">Fischland Darß & Insel Hiddensee</span>
+              <span class="text-sm font-semibold text-bernstein">ohne PKW möglich</span>
             </div>
           </div>
         </div>
 
         <div class="rounded-3xl bg-ostsee p-6 sm:p-8 text-white shadow-xl">
-          <span class="text-xs uppercase tracking-widest text-sand/70 font-semibold">Orientierung</span>
-          <h3 class="font-serif text-2xl font-bold mb-5">Altstadtinsel & Strelasund</h3>
+          <span class="text-xs uppercase tracking-widest text-sand/70 font-semibold">Die Hansestadt</span>
+          <h3 class="font-serif text-2xl font-bold mb-3">Stralsund – die Hansestadt vor den Toren Rügens</h3>
+          <p class="text-sand/85 text-sm leading-relaxed mb-3">
+            Die Hansestadt Stralsund liegt am Strelasund, einer Meerenge der Ostsee, und wird auch als Tor zur Insel
+            Rügen bezeichnet. Gemeinsam mit Greifswald, Rostock und Schwerin bildet Stralsund eines der vier
+            Oberzentren des Landes Mecklenburg-Vorpommern.
+          </p>
+          <p class="text-sand/85 text-sm leading-relaxed mb-3">
+            Im Jahre 1234 verlieh der rügensche Fürst Wizlaw I. der Stadt das Stadtrecht nach Lübecker Vorbild. Im
+            14. Jahrhundert war Stralsund nach Lübeck die bedeutendste Hansestadt im südlichen Ostseeraum. Nach dem
+            Niedergang der Hanse lebte die Stadt weiterhin vorwiegend vom Fernhandel und Schiffbau.
+          </p>
+          <p class="text-sand/85 text-sm leading-relaxed mb-5">
+            Der Kaufmann und Fischhändler Karl Wiechmann erfand in Stralsund eine Art sauer eingelegten Hering, den
+            er – ihm zu Ehren und mit ausdrücklicher Genehmigung des damaligen Kanzlers – Bismarckhering nannte.
+            Das Originalrezept besitzt der Fischhändler Henry Ramus, der seit 2003 wieder Original-Bismarckhering in
+            der Heilgeiststraße in der Stralsunder Altstadt anbietet.
+          </p>
           <svg viewBox="0 0 500 300" class="w-full h-auto rounded-2xl bg-[#132949] border border-white/10">
             <path d="M 325 0 Q 350 150 395 300 L 500 300 L 500 0 Z" fill="#1F4B7A" opacity="0.85"/>
             <text x="415" y="150" fill="#93C5FD" font-size="13" font-weight="600" transform="rotate(78 415 150)" letter-spacing="2">STRELASUND</text>
@@ -314,38 +338,44 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-bernstein">Klar & Fair</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2 mb-3">Transparente Preisübersicht</h2>
-        <p class="text-slate-600 text-sm">Alle Zimmer gehören zur selben Kategorie und haben identische Konditionen.</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ostsee mt-2 mb-3">Preise & Saisonzeiten</h2>
+        <p class="text-slate-600 text-sm">Beide Ferienwohnungen verfügen über identische Konditionen.</p>
       </div>
 
       <div class="rounded-3xl border border-sand-dark bg-sand overflow-hidden shadow-sm">
         <div class="divide-y divide-sand-dark">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 sm:p-6 gap-2">
             <div>
-              <h3 class="font-bold text-ostsee">Grundpreis pro Nacht & Zimmer</h3>
-              <p id="price-base-note" class="text-xs text-slate-500">Gilt für alle Zimmer • bis 2 Gäste</p>
+              <h3 class="font-bold text-ostsee">Preis pro Nacht (Saisonspanne)</h3>
+              <p id="price-base-note" class="text-xs text-slate-500">je nach Saison • für 2 Personen</p>
             </div>
-            <span id="price-base" class="font-serif font-bold text-2xl text-ostsee shrink-0">95 €</span>
+            <span id="price-base" class="font-serif font-bold text-2xl text-ostsee shrink-0">55–105 €</span>
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 sm:p-6 gap-2 bg-bernstein-light/60">
             <div>
-              <h3 class="font-bold text-ostsee">Einmalige Endreinigung pro Zimmer</h3>
-              <p id="cleaning-note" class="text-xs text-slate-600">Wird immer zzgl. zum Übernachtungspreis berechnet</p>
+              <h3 class="font-bold text-ostsee">Einmalige Endreinigung</h3>
+              <p id="cleaning-note" class="text-xs text-slate-600">Wird einmalig zzgl. zum Übernachtungspreis berechnet</p>
             </div>
-            <span id="cleaning-fee" class="font-serif font-bold text-2xl text-bernstein shrink-0">zzgl. 65 €</span>
+            <span id="cleaning-fee" class="font-serif font-bold text-2xl text-bernstein shrink-0">zzgl. 40 €</span>
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 sm:p-6 gap-2">
             <div>
               <h3 class="font-bold text-ostsee">Inklusivleistungen</h3>
-              <p id="included-text" class="text-xs text-slate-500">Bettwäsche, Handtücher, WLAN, Nebenkosten (Strom, Wasser, Heizung)</p>
+              <p id="included-text" class="text-xs text-slate-500">Bettwäsche und Handtücher inklusive, kostenfreier PKW-Stellplatz, gratis WLAN</p>
             </div>
             <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
               Inklusive
             </span>
           </div>
         </div>
+      </div>
+
+      <div class="mt-10">
+        <h3 class="font-serif text-2xl font-bold text-ostsee mb-4 text-center">Saisonzeiten im Überblick</h3>
+        <div id="seasons-table" class="space-y-3 max-w-3xl mx-auto"></div>
+        <ul id="pricing-extras" class="mt-6 space-y-1.5 text-sm text-slate-600 max-w-3xl mx-auto"></ul>
       </div>
     </div>
   </section>
@@ -376,8 +406,8 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="f-room" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Gewünschtes Zimmer</label>
-              <input type="text" id="f-room" placeholder="z. B. Zimmer 1 – Hafenblick" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-sand/40 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee" />
+              <label for="f-room" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Gewünschte Ferienwohnung</label>
+              <input type="text" id="f-room" placeholder="z. B. Ferienwohnung 1" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-sand/40 text-sm focus:outline-none focus:ring-2 focus:ring-ostsee/30 focus:border-ostsee" />
             </div>
             <div>
               <label for="f-summary" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Zeitraum & Gesamtpreis</label>
@@ -418,7 +448,7 @@
           <p id="footer-address" class="text-xs text-sand/70 mt-1">Zwei stilvolle Rückzugsorte • 18439 Hansestadt Stralsund</p>
         </div>
         <div class="flex flex-wrap gap-6 text-sm">
-          <a href="#zimmer" class="hover:text-white transition-colors">Die Zimmer</a>
+          <a href="#zimmer" class="hover:text-white transition-colors">Ferienwohnungen</a>
           <a href="#preise" class="hover:text-white transition-colors">Preise</a>
           <a href="#anfrage" class="hover:text-white transition-colors">Impressum</a>
           <a href="#anfrage" class="hover:text-white transition-colors">Datenschutz</a>
@@ -459,7 +489,7 @@
 
         <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-sand-dark">
           <button onclick="selectRoomFromModal()" class="flex-1 py-3 rounded-xl bg-bernstein hover:bg-bernstein-hover text-white font-semibold text-sm transition-colors">
-            Dieses Zimmer im Rechner wählen
+            Diese Ferienwohnung im Rechner wählen
           </button>
           <button onclick="closeModal()" class="py-3 px-6 rounded-xl bg-sand hover:bg-sand-dark text-ostsee font-semibold text-sm transition-colors">
             Schließen
@@ -503,6 +533,49 @@
     function eur(n) {
       return n + ' €';
     }
+    function seasons() {
+      return DATA.pricing.seasons || [];
+    }
+    function seasonFor(isoDate) {
+      const md = isoDate.slice(5);
+      for (const s of seasons()) {
+        for (const r of s.ranges) {
+          if (md >= r.from && md <= r.to) return s;
+        }
+      }
+      return null;
+    }
+    function roomPriceRange(room) {
+      const base = priceOf(room);
+      const all = seasons();
+      if (!all.length) return { min: base, max: base, label: eur(base) };
+      return {
+        min: Math.min(...all.map(s => s.priceMin)),
+        max: Math.max(...all.map(s => s.priceMax)),
+        label: all.map(s => eur(s.priceMin) + '–' + s.priceMax + ' €').join(' / ')
+      };
+    }
+    function nightPrices(checkin, checkout, room) {
+      const base = priceOf(room);
+      let min = 0, max = 0;
+      const names = new Set();
+      const d = new Date(checkin);
+      const end = new Date(checkout);
+      while (d < end) {
+        const iso = d.toISOString().split('T')[0];
+        const s = seasonFor(iso);
+        if (s) {
+          min += s.priceMin;
+          max += s.priceMax;
+          names.add(s.name);
+        } else {
+          min += base;
+          max += base;
+        }
+        d.setDate(d.getDate() + 1);
+      }
+      return { min, max, names: [...names] };
+    }
 
     // ==================== RENDERING ====================
     function renderProperty() {
@@ -514,7 +587,7 @@
       document.getElementById('hero-title-a').textContent = p.heroTitleA;
       document.getElementById('hero-title-b').textContent = p.heroTitleB;
       document.getElementById('hero-text').textContent = p.heroText;
-      document.getElementById('rooms-heading').textContent = 'Unsere ' + DATA.rooms.length + ' Ferienzimmer';
+      document.getElementById('rooms-heading').textContent = 'Unsere ' + DATA.rooms.length + ' Ferienwohnungen';
       document.getElementById('rooms-intro').textContent = p.roomsIntro;
       document.getElementById('footer-name').textContent = p.name;
       document.getElementById('footer-address').textContent = p.subtitle + ' • ' + p.address;
@@ -523,14 +596,35 @@
 
     function renderPricing() {
       const pr = DATA.pricing;
+      const globalRange = pr.seasons && pr.seasons.length
+        ? { min: Math.min(...pr.seasons.map(s => s.priceMin)), max: Math.max(...pr.seasons.map(s => s.priceMax)) }
+        : { min: pr.pricePerNight, max: pr.pricePerNight };
       document.getElementById('price-badge').textContent =
-        eur(pr.pricePerNight) + ' / Nacht zzgl. ' + eur(pr.cleaningFee) + ' Endreinigung pro Zimmer';
-      document.getElementById('price-base').textContent = eur(pr.pricePerNight);
+        'Saisonpreise: ' + eur(globalRange.min) + '–' + globalRange.max + ' € / Nacht für 2 Personen';
+      document.getElementById('price-base').textContent =
+        globalRange.min === globalRange.max ? eur(globalRange.min) : eur(globalRange.min) + '–' + globalRange.max + ' €';
       document.getElementById('price-base-note').textContent =
-        'Gilt für alle Zimmer • bis ' + pr.maxGuests + ' Gäste';
+        'je nach Saison • pro Nacht für ' + pr.maxGuests + ' Personen';
       document.getElementById('cleaning-fee').textContent = 'zzgl. ' + eur(pr.cleaningFee);
       document.getElementById('cleaning-note').textContent = pr.cleaningNote;
       document.getElementById('included-text').textContent = pr.includedText;
+
+      const tableEl = document.getElementById('seasons-table');
+      if (tableEl) {
+        tableEl.innerHTML = (pr.seasons || []).map(s => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 p-4 rounded-xl bg-sand border border-sand-dark">
+            <div>
+              <span class="font-semibold text-ostsee">${s.name}</span>
+              <span class="block sm:inline text-sm text-slate-600 sm:ml-2">${s.periodsText || ''}</span>
+            </div>
+            <span class="font-serif font-bold text-bernstein whitespace-nowrap">${s.priceMin},00 € – ${s.priceMax},00 €</span>
+          </div>`).join('');
+      }
+      const extrasEl = document.getElementById('pricing-extras');
+      if (extrasEl) {
+        extrasEl.innerHTML = (pr.extras || []).map(x =>
+          `<li class="flex items-start gap-2"><span class="text-bernstein mt-0.5">•</span><span>${x}</span></li>`).join('');
+      }
     }
 
     function renderRoomCards() {
@@ -548,7 +642,7 @@
               class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
             />
             <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/95 text-ostsee text-xs font-semibold shadow-sm">
-              ${room.category} • ${room.sizeSqm} m²
+              ${room.category}${room.sizeSqm ? ' • ' + room.sizeSqm + ' m²' : ''}
             </span>
           </div>
           <div class="p-6 sm:p-8 flex flex-col flex-grow">
@@ -556,7 +650,7 @@
               <h3 class="font-serif text-2xl font-bold text-ostsee">${room.title}</h3>
             </div>
             <p class="text-sm text-bernstein font-semibold mb-4">
-              ${eur(priceOf(room))} / Nacht zzgl. ${eur(cleaningOf(room))} einmalige Endreinigung
+              ab ${roomPriceRange(room).label} / Nacht zzgl. ${eur(cleaningOf(room))} einmalige Endreinigung
             </p>
             <p class="text-sm text-slate-600 leading-relaxed mb-5">${room.shortDescription}</p>
             <div class="grid grid-cols-2 gap-2.5 text-xs text-slate-700 font-medium mb-6 mt-auto">
@@ -601,7 +695,7 @@
       if (DATA.rooms.length > 1) {
         const all = document.createElement('option');
         all.value = 'all';
-        all.textContent = 'Alle Zimmer (zusammen)';
+        all.textContent = 'Beide Ferienwohnungen (zusammen)';
         roomSelect.appendChild(all);
       }
 
@@ -611,7 +705,7 @@
       for (let g = 1; g <= maxGuests; g++) {
         const opt = document.createElement('option');
         opt.value = String(g);
-        opt.textContent = g + (g === 1 ? ' Gast' : ' Gäste');
+        opt.textContent = g + (g === 1 ? ' Person' : ' Personen');
         if (g === Math.min(2, maxGuests)) opt.selected = true;
         guestSelect.appendChild(opt);
       }
@@ -656,19 +750,30 @@
       errorEl.classList.add('hidden');
       summaryEl.classList.remove('opacity-50', 'pointer-events-none');
 
-      const nightsTotal = nights * rooms.reduce((s, r) => s + priceOf(r), 0);
+      let minNights = 0, maxNights = 0;
+      const seasonNames = new Set();
+      for (const r of rooms) {
+        const p = nightPrices(checkin, checkout, r);
+        minNights += p.min;
+        maxNights += p.max;
+        p.names.forEach(n => seasonNames.add(n));
+      }
       const cleaningTotal = rooms.reduce((s, r) => s + cleaningOf(r), 0);
-      const grandTotal = nightsTotal + cleaningTotal;
+      const grandMin = minNights + cleaningTotal;
+      const grandMax = maxNights + cleaningTotal;
 
+      const seasonSuffix = seasonNames.size ? ' (' + [...seasonNames].join(' & ') + ')' : '';
       document.getElementById('sum-nights-label').textContent =
-        `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'} × ${rooms.map(r => eur(priceOf(r))).join(' + ')} × ${rooms.length} ${rooms.length === 1 ? 'Zimmer' : 'Zimmer'}`;
-      document.getElementById('sum-nights-price').textContent = eur(nightsTotal);
+        `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'}${seasonSuffix} × ${rooms.length} ${rooms.length === 1 ? 'Ferienwohnung' : 'Ferienwohnungen'}`;
+      document.getElementById('sum-nights-price').textContent =
+        minNights === maxNights ? eur(minNights) : eur(minNights) + ' – ' + eur(maxNights);
       document.getElementById('sum-cleaning-label').textContent =
         `Einmalige Endreinigung (${rooms.map(r => eur(cleaningOf(r))).join(' + ')})`;
       document.getElementById('sum-cleaning-price').textContent = eur(cleaningTotal);
-      document.getElementById('sum-total-price').textContent = eur(grandTotal);
+      document.getElementById('sum-total-price').textContent =
+        grandMin === grandMax ? eur(grandMin) : eur(grandMin) + ' – ' + eur(grandMax);
 
-      return { rooms, checkinVal, checkoutVal, nights, grandTotal };
+      return { rooms, checkinVal, checkoutVal, nights, grandTotal: grandMax, grandMin };
     }
 
     function transferToInquiry() {
@@ -681,8 +786,11 @@
       };
 
       document.getElementById('f-room').value = calc.rooms.map(r => r.title).join(' & ');
+      const total = calc.grandMin === calc.grandTotal
+        ? eur(calc.grandTotal)
+        : eur(calc.grandMin) + ' – ' + eur(calc.grandTotal);
       document.getElementById('f-summary').value =
-        `${fmt(calc.checkinVal)} – ${fmt(calc.checkoutVal)} (${calc.nights} Nächte) | Gesamt: ${eur(calc.grandTotal)} inkl. Endreinigung`;
+        `${fmt(calc.checkinVal)} – ${fmt(calc.checkoutVal)} (${calc.nights} Nächte) | Gesamt: ${total} inkl. Endreinigung`;
 
       document.getElementById('anfrage').scrollIntoView({ behavior: 'smooth' });
       document.getElementById('f-name').focus();
@@ -696,9 +804,10 @@
       document.getElementById('modal-img').src = room.image;
       document.getElementById('modal-img').onerror = function () { this.onerror = null; this.src = room.imageFallback; };
       document.getElementById('modal-title').textContent = room.title;
-      document.getElementById('modal-meta').textContent = `${room.category} • ${room.sizeSqm} m² • Max. ${room.maxGuests} Gäste`;
+      document.getElementById('modal-meta').textContent =
+        `${room.category}${room.sizeSqm ? ' • ' + room.sizeSqm + ' m²' : ''} • Max. ${room.maxGuests} Personen`;
       document.getElementById('modal-price').textContent =
-        `${eur(priceOf(room))} / Nacht zzgl. ${eur(cleaningOf(room))} einmalige Endreinigung`;
+        `ab ${roomPriceRange(room).label} / Nacht (Saisonpreise) zzgl. ${eur(cleaningOf(room))} einmalige Endreinigung`;
       document.getElementById('modal-desc').textContent = room.description;
       document.getElementById('modal-features').innerHTML =
         room.features.map(f => `<li class="flex items-center gap-2"><span class="text-bernstein">✓</span> ${f}</li>`).join('');
