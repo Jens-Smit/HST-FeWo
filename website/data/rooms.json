@@ -1,102 +1,140 @@
 {
   "property": {
-    "name": "Hansestadt Stralsund FeWo",
-    "subtitle": "Zwei stilvolle Zimmer",
-    "address": "18439 Hansestadt Stralsund",
-    "badge": "Gleiche Kategorie • Direktbuchung ohne Portalgebühren",
+    "name": "Ferienwohnungen Stralsund",
+    "subtitle": "Zwei gemütliche Ferienwohnungen in der Altstadt",
+    "address": "Badstüberstraße, 18439 Stralsund",
+    "badge": "Altstadt-FeWo • Direktbuchung ohne Portalgebühren",
     "heroTitleA": "Ankommen & durchatmen",
-    "heroTitleB": "an der Ostsee",
-    "heroText": "Zwei stilvolle Rückzugsorte in der Hansestadt Stralsund – identisch hochwertig ausgestattet, zentral gelegen und transparent kalkuliert.",
-    "roomsIntro": "Beide Einheiten bieten Ihnen die exakt gleiche Größe (42 m²), die gleiche hochwertige Ausstattung und denselben fairen Preis – wählen Sie einfach Ihren Lieblingsblick.",
+    "heroTitleB": "in der Hansestadt Stralsund",
+    "heroText": "In einer der schönsten altertümlichen Gassen der historischen Hansestadt Stralsund, in allerbester Lage, befinden sich unsere gemütlichen Ferienwohnungen.",
+    "roomsIntro": "Beide Ferienwohnungen sind identisch ausgestattet: ein 180 × 200 cm Bett, Tageslichtbad, Wohnzimmer mit Essbereich und Schlafsofa sowie eine Küche mit Geschirrspülmaschine und Backofen.",
     "highlights": [
       {
         "title": "Erholsamer Schlaf",
-        "text": "Komfortables Boxspringbett (180 × 200 cm) mit hochwertiger Hotel-Bettwäsche inklusive.",
+        "text": "Komfortables Bett (180 × 200 cm) – Bettwäsche und Handtücher sind inklusive.",
         "icon": "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"
       },
       {
-        "title": "Moderne Küchenzeile",
-        "text": "Kochfeld, Kühlschrank, Kaffeemaschine, Wasserkocher und vollständiges Geschirrset.",
+        "title": "Küche zum Selbstkochen",
+        "text": "Küche mit Geschirrspülmaschine, Backofen und den üblichen Haushaltsutensilien.",
         "icon": "M4 6h16M4 10h16M10 14h4M6 18h12"
       },
       {
-        "title": "Schnelles WLAN & TV",
-        "text": "Kostenloses Glasfaser-WLAN und moderner Smart-TV für entspannte Abende.",
+        "title": "Gratis WLAN & Sat-TV",
+        "text": "Kostenloses WLAN sowie Sat-TV im Wohnzimmer mit Essbereich und Schlafsofa (168 × 198 cm Liegefläche).",
         "icon": "M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0"
       },
       {
-        "title": "Bad mit Regendusche",
-        "text": "Tageslichtbad mit ebenerdiger Regendusche, Föhn und flauschigen Handtüchern.",
+        "title": "Tageslichtbad",
+        "text": "Tageslichtbad mit Dusche, WC und Waschtisch – dazu ein kostenfreier PKW-Stellplatz.",
         "icon": "M5 13l4 4L19 7"
       }
     ]
   },
   "pricing": {
     "currency": "EUR",
-    "pricePerNight": 95,
-    "cleaningFee": 65,
+    "pricePerNight": 55,
+    "cleaningFee": 40,
     "maxGuests": 2,
-    "includedText": "Bettwäsche, Handtücher, WLAN, Nebenkosten (Strom, Wasser, Heizung)",
-    "cleaningNote": "Wird immer zzgl. zum Übernachtungspreis berechnet (bei beiden Zimmern 2 × 65 €)"
+    "includedText": "Bettwäsche und Handtücher inklusive, kostenfreier PKW-Stellplatz, gratis WLAN",
+    "cleaningNote": "Wird einmalig zzgl. zum Übernachtungspreis berechnet",
+    "seasons": [
+      {
+        "name": "Nebensaison",
+        "priceMin": 55,
+        "priceMax": 65,
+        "ranges": [
+          { "from": "01-03", "to": "03-31" },
+          { "from": "11-01", "to": "12-22" }
+        ],
+        "periodsText": "03. Januar – 31. März und 01. November – 22. Dezember"
+      },
+      {
+        "name": "Vor-/Nachsaison",
+        "priceMin": 65,
+        "priceMax": 75,
+        "ranges": [
+          { "from": "04-01", "to": "06-20" },
+          { "from": "09-20", "to": "10-31" }
+        ],
+        "periodsText": "01. April – 20. Juni und 20. September – 31. Oktober"
+      },
+      {
+        "name": "Hauptsaison",
+        "priceMin": 85,
+        "priceMax": 105,
+        "ranges": [
+          { "from": "01-01", "to": "01-02" },
+          { "from": "06-21", "to": "09-19" },
+          { "from": "12-23", "to": "12-31" }
+        ],
+        "periodsText": "21. Juni – 19. September und 23. Dezember – 02. Januar"
+      }
+    ],
+    "extras": [
+      "Alle Preise für 2 Personen pro Nacht",
+      "zzgl. einmaliger 40,00 € Endreinigung",
+      "inkl. einem kostenfreien PKW-Stellplatz",
+      "Bettwäsche und Handtücher inklusive",
+      "gratis WLAN",
+      "Hunde nur nach Anfrage und mit zusätzlicher Gebühr",
+      "Aufbettung: Erwachsene und Kinder ab 16 Jahre 25,00 €, Kinder 10,00 €"
+    ]
   },
   "rooms": [
     {
-      "id": "z1",
-      "title": "Zimmer 1 – Hafenblick",
-      "category": "Kategorie A",
-      "sizeSqm": 42,
+      "id": "fewo1",
+      "title": "Ferienwohnung 1",
+      "category": "Ferienwohnung",
       "maxGuests": 2,
-      "pricePerNight": 95,
-      "cleaningFee": 65,
-      "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
-      "imageFallback": "https://placehold.co/900x600/1B365D/F9F7F2?text=Zimmer+1+%E2%80%93+Hafenblick",
-      "shortDescription": "Helles, modern eingerichtetes Zimmer mit freundlichem Blick Richtung Hafen. Perfekt für Paare oder Alleinreisende.",
-      "description": "Unser helles Zimmer zur Hafenseite bietet 42 m² Wohnkomfort, ein gemütliches Boxspringbett, eine moderne Küchenzeile und ein stilvolles Bad mit Regendusche.",
+      "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80",
+      "imageFallback": "https://placehold.co/900x600/1B365D/F9F7F2?text=Ferienwohnung+1",
+      "shortDescription": "Gemütliche Ferienwohnung in der Badstüberstraße – unserem 2012 nach neuesten ökologischen Baustandards errichteten Haus am Ende der mittelalterlichen Stadtmauer.",
+      "description": "Unsere Ferienwohnung ist ausgestattet mit einem 180 cm × 200 cm Bett, Tageslichtbad mit Dusche, WC und Waschtisch, einem Wohnzimmer mit Essbereich, Schlafsofa (168 cm × 198 cm Liegefläche) und Sat-TV sowie einer Küche mit Geschirrspülmaschine, Backofen und den üblichen Haushaltsutensilien.",
       "amenities": [
-        "📐 42 m² Wohnfläche",
-        "👥 Max. 2 Gäste",
-        "🛏️ Boxspringbett",
-        "🍳 Küchenzeile",
-        "📶 Kostenloses WLAN",
-        "🚿 Regendusche"
+        "🛏️ Bett 180 × 200 cm",
+        "👥 Max. 2 Personen",
+        "🍽️ Küche mit Geschirrspüler",
+        "📺 Sat-TV",
+        "📶 Gratis WLAN",
+        "🚿 Tageslichtbad"
       ],
       "features": [
-        "Boxspringbett (180 × 200 cm)",
-        "Voll ausgestattete Küchenzeile",
-        "Bad mit ebenerdiger Regendusche",
-        "Kostenloses Glasfaser-WLAN & TV",
-        "Bettwäsche & Handtücher inklusive",
-        "Nichtraucher-Unterkunft"
+        "Bett (180 × 200 cm)",
+        "Tageslichtbad mit Dusche, WC und Waschtisch",
+        "Wohnzimmer mit Essbereich und Schlafsofa (168 × 198 cm Liegefläche)",
+        "Sat-TV",
+        "Küche mit Geschirrspülmaschine, Backofen und den üblichen Haushaltsutensilien",
+        "Bettwäsche und Handtücher inklusive",
+        "Kostenfreier PKW-Stellplatz"
       ],
       "available": true
     },
     {
-      "id": "z2",
-      "title": "Zimmer 2 – Altstadtseite",
-      "category": "Kategorie A",
-      "sizeSqm": 42,
+      "id": "fewo2",
+      "title": "Ferienwohnung 2",
+      "category": "Ferienwohnung",
       "maxGuests": 2,
-      "pricePerNight": 95,
-      "cleaningFee": 65,
       "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
-      "imageFallback": "https://placehold.co/900x600/1B365D/F9F7F2?text=Zimmer+2+%E2%80%93+Altstadtseite",
-      "shortDescription": "Ruhige Einheit zur historischen Altstadtseite mit exakt derselben Größe, identischem Komfort und liebevoller Ausstattung.",
-      "description": "Unser ruhiges Zimmer zur Altstadtseite ist baugleich und identisch ausgestattet wie Zimmer 1 – ideal für alle, die es besonders ruhig mögen.",
+      "imageFallback": "https://placehold.co/900x600/1B365D/F9F7F2?text=Ferienwohnung+2",
+      "shortDescription": "Die zweite, identisch ausgestattete Ferienwohnung im selben Haus – gleicher Komfort, gleiche Lage in der historischen Altstadt.",
+      "description": "Auch diese Ferienwohnung ist ausgestattet mit einem 180 cm × 200 cm Bett, Tageslichtbad mit Dusche, WC und Waschtisch, einem Wohnzimmer mit Essbereich, Schlafsofa (168 cm × 198 cm Liegefläche) und Sat-TV sowie einer Küche mit Geschirrspülmaschine, Backofen und den üblichen Haushaltsutensilien.",
       "amenities": [
-        "📐 42 m² Wohnfläche",
-        "👥 Max. 2 Gäste",
-        "🛏️ Boxspringbett",
-        "🍳 Küchenzeile",
-        "📶 Kostenloses WLAN",
-        "🚿 Regendusche"
+        "🛏️ Bett 180 × 200 cm",
+        "👥 Max. 2 Personen",
+        "🍽️ Küche mit Geschirrspüler",
+        "📺 Sat-TV",
+        "📶 Gratis WLAN",
+        "🚿 Tageslichtbad"
       ],
       "features": [
-        "Boxspringbett (180 × 200 cm)",
-        "Voll ausgestattete Küchenzeile",
-        "Bad mit ebenerdiger Regendusche",
-        "Kostenloses Glasfaser-WLAN & TV",
-        "Bettwäsche & Handtücher inklusive",
-        "Nichtraucher-Unterkunft"
+        "Bett (180 × 200 cm)",
+        "Tageslichtbad mit Dusche, WC und Waschtisch",
+        "Wohnzimmer mit Essbereich und Schlafsofa (168 cm × 198 cm Liegefläche)",
+        "Sat-TV",
+        "Küche mit Geschirrspülmaschine, Backofen und den üblichen Haushaltsutensilien",
+        "Bettwäsche und Handtücher inklusive",
+        "Kostenfreier PKW-Stellplatz"
       ],
       "available": true
     }
