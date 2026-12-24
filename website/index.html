@@ -467,8 +467,18 @@
   <!-- ==================== DETAIL-MODAL FÜR DIE ZIMMER ==================== -->
   <div id="room-modal" class="hidden fixed inset-0 z-50 bg-ostsee-dark/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden animate-modal max-h-[90vh] flex flex-col">
-      <div class="relative h-52 sm:h-60 bg-ostsee shrink-0">
-        <img id="modal-img" src="" alt="Zimmeransicht" class="w-full h-full object-cover" />
+      <div class="relative h-52 sm:h-60 bg-ostsee shrink-0 group">
+        <img id="modal-img" src="" alt="Ferienwohnung" class="w-full h-full object-cover" />
+        <div id="gallery-nav" class="hidden absolute inset-0 items-center justify-between px-3 pointer-events-none">
+          <button id="gallery-prev" aria-label="Vorheriges Bild" class="pointer-events-auto w-10 h-10 rounded-full bg-white/90 text-ostsee flex items-center justify-center shadow hover:bg-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="gallery-next" aria-label="Nächstes Bild" class="pointer-events-auto w-10 h-10 rounded-full bg-white/90 text-ostsee flex items-center justify-center shadow hover:bg-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div id="gallery-dots" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ostsee-dark/60"></div>
+        <span id="gallery-counter" class="hidden absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-ostsee text-xs font-semibold shadow"></span>
         <button onclick="closeModal()" aria-label="Schließen" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 text-ostsee flex items-center justify-center shadow hover:bg-white transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -796,13 +806,48 @@
       document.getElementById('f-name').focus();
     }
 
-    // ==================== MODAL ====================
+    // ==================== MODAL & GALERIE ====================
+    let galleryImages = [];
+    let galleryIndex = 0;
+
+    function roomGallery(room) {
+      const imgs = (room.images && room.images.length) ? room.images : [room.image];
+      return imgs.filter(Boolean);
+    }
+
+    function showGallerySlide(idx) {
+      galleryIndex = (idx + galleryImages.length) % galleryImages.length;
+      const room = DATA.rooms.find(r => r.id === activeModalRoom);
+      const img = document.getElementById('modal-img');
+      img.src = galleryImages[galleryIndex];
+      if (room) {
+        img.onerror = function () { this.onerror = null; this.src = room.imageFallback; };
+      }
+      const dots = document.getElementById('gallery-dots');
+      dots.innerHTML = galleryImages.map((_, i) =>
+        `<button data-slide="${i}" aria-label="Bild ${i + 1}" class="gallery-dot w-2.5 h-2.5 rounded-full transition-colors ${i === galleryIndex ? 'bg-white' : 'bg-white/40 hover:bg-white/70'}"></button>`
+      ).join('');
+      dots.querySelectorAll('.gallery-dot').forEach(btn => {
+        btn.addEventListener('click', () => showGallerySlide(Number(btn.getAttribute('data-slide'))));
+      });
+      document.getElementById('gallery-counter').textContent = (galleryIndex + 1) + ' / ' + galleryImages.length;
+    }
+
     function openModal(roomId) {
       const room = DATA.rooms.find(r => r.id === roomId);
       if (!room) return;
       activeModalRoom = roomId;
-      document.getElementById('modal-img').src = room.image;
-      document.getElementById('modal-img').onerror = function () { this.onerror = null; this.src = room.imageFallback; };
+      galleryImages = roomGallery(room);
+      galleryIndex = 0;
+      const multi = galleryImages.length > 1;
+      const nav = document.getElementById('gallery-nav');
+      const dots = document.getElementById('gallery-dots');
+      const counter = document.getElementById('gallery-counter');
+      nav.classList.toggle('hidden', !multi);
+      nav.classList.toggle('flex', multi);
+      dots.classList.toggle('hidden', !multi);
+      counter.classList.toggle('hidden', !multi);
+      showGallerySlide(0);
       document.getElementById('modal-title').textContent = room.title;
       document.getElementById('modal-meta').textContent =
         `${room.category}${room.sizeSqm ? ' • ' + room.sizeSqm + ' m²' : ''} • Max. ${room.maxGuests} Personen`;
@@ -835,9 +880,25 @@
     document.getElementById('room-modal').addEventListener('click', function (e) {
       if (e.target === this) closeModal();
     });
+    document.getElementById('gallery-prev').addEventListener('click', () => showGallerySlide(galleryIndex - 1));
+    document.getElementById('gallery-next').addEventListener('click', () => showGallerySlide(galleryIndex + 1));
+
     document.addEventListener('keydown', (e) => {
+      if (document.getElementById('room-modal').classList.contains('hidden')) return;
       if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') showGallerySlide(galleryIndex - 1);
+      if (e.key === 'ArrowRight') showGallerySlide(galleryIndex + 1);
     });
+
+    let touchStartX = null;
+    const modalImgWrap = document.querySelector('#room-modal .relative');
+    modalImgWrap.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    modalImgWrap.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) showGallerySlide(galleryIndex + (dx < 0 ? 1 : -1));
+      touchStartX = null;
+    }, { passive: true });
 
     const menuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');

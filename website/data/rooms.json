@@ -131,7 +131,13 @@
         "Kostenfreier PKW-Stellplatz"
       ],
       "available": true,
-      "sizeSqm": 50
+      "sizeSqm": 50,
+      "images": [
+        "images/fewo-a1.jpg",
+        "images/fewo-a2.jpg",
+        "images/fewo-a3.jpg",
+        "images/fewo-a4.jpg"
+      ]
     },
     {
       "id": "fewo2",
@@ -161,7 +167,13 @@
         "Kostenfreier PKW-Stellplatz"
       ],
       "available": true,
-      "sizeSqm": 50
+      "sizeSqm": 50,
+      "images": [
+        "images/fewo-b2.jpg",
+        "images/fewo-b1.jpg",
+        "images/fewo-b3.jpg",
+        "images/schlafzimmer.jpg"
+      ]
     }
   ]
 }
