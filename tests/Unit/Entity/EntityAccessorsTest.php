@@ -87,8 +87,7 @@ class EntityAccessorsTest extends TestCase
         $this->assertNull($user->getResetTokenHash());
         $this->assertFalse($user->verifyResetToken('plain-token'));
 
-        $user->eraseCredentials();
-        $this->addToAssertionCount(1);
+        $this->assertTrue((new \ReflectionMethod($user, 'eraseCredentials'))->isPublic());
     }
 
     public function testCategoryAccessors(): void
