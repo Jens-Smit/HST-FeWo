@@ -2,7 +2,7 @@
   "property": {
     "name": "Ferienwohnungen Stralsund",
     "subtitle": "Zwei gemütliche Ferienwohnungen in der Altstadt",
-    "address": "Badstüberstraße, 18439 Stralsund",
+    "address": "Badstüberstraße 11a, 18439 Stralsund",
     "badge": "Altstadt-FeWo • Direktbuchung ohne Portalgebühren",
     "heroTitleA": "Ankommen & durchatmen",
     "heroTitleB": "in der Hansestadt Stralsund",
@@ -44,8 +44,14 @@
         "priceMin": 55,
         "priceMax": 65,
         "ranges": [
-          { "from": "01-03", "to": "03-31" },
-          { "from": "11-01", "to": "12-22" }
+          {
+            "from": "01-03",
+            "to": "03-31"
+          },
+          {
+            "from": "11-01",
+            "to": "12-22"
+          }
         ],
         "periodsText": "03. Januar – 31. März und 01. November – 22. Dezember"
       },
@@ -54,8 +60,14 @@
         "priceMin": 65,
         "priceMax": 75,
         "ranges": [
-          { "from": "04-01", "to": "06-20" },
-          { "from": "09-20", "to": "10-31" }
+          {
+            "from": "04-01",
+            "to": "06-20"
+          },
+          {
+            "from": "09-20",
+            "to": "10-31"
+          }
         ],
         "periodsText": "01. April – 20. Juni und 20. September – 31. Oktober"
       },
@@ -64,9 +76,18 @@
         "priceMin": 85,
         "priceMax": 105,
         "ranges": [
-          { "from": "01-01", "to": "01-02" },
-          { "from": "06-21", "to": "09-19" },
-          { "from": "12-23", "to": "12-31" }
+          {
+            "from": "01-01",
+            "to": "01-02"
+          },
+          {
+            "from": "06-21",
+            "to": "09-19"
+          },
+          {
+            "from": "12-23",
+            "to": "12-31"
+          }
         ],
         "periodsText": "21. Juni – 19. September und 23. Dezember – 02. Januar"
       }
@@ -87,11 +108,12 @@
       "title": "Ferienwohnung 1",
       "category": "Ferienwohnung",
       "maxGuests": 2,
-      "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80",
+      "image": "images/fewo-a1.jpg",
       "imageFallback": "https://placehold.co/900x600/1B365D/F9F7F2?text=Ferienwohnung+1",
       "shortDescription": "Gemütliche Ferienwohnung in der Badstüberstraße – unserem 2012 nach neuesten ökologischen Baustandards errichteten Haus am Ende der mittelalterlichen Stadtmauer.",
       "description": "Unsere Ferienwohnung ist ausgestattet mit einem 180 cm × 200 cm Bett, Tageslichtbad mit Dusche, WC und Waschtisch, einem Wohnzimmer mit Essbereich, Schlafsofa (168 cm × 198 cm Liegefläche) und Sat-TV sowie einer Küche mit Geschirrspülmaschine, Backofen und den üblichen Haushaltsutensilien.",
       "amenities": [
+        "📐 50 m² Wohnfläche",
         "🛏️ Bett 180 × 200 cm",
         "👥 Max. 2 Personen",
         "🍽️ Küche mit Geschirrspüler",
@@ -108,18 +130,20 @@
         "Bettwäsche und Handtücher inklusive",
         "Kostenfreier PKW-Stellplatz"
       ],
-      "available": true
+      "available": true,
+      "sizeSqm": 50
     },
     {
       "id": "fewo2",
       "title": "Ferienwohnung 2",
       "category": "Ferienwohnung",
       "maxGuests": 2,
-      "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+      "image": "images/fewo-b2.jpg",
       "imageFallback": "https://placehold.co/900x600/1B365D/F9F7F2?text=Ferienwohnung+2",
       "shortDescription": "Die zweite, identisch ausgestattete Ferienwohnung im selben Haus – gleicher Komfort, gleiche Lage in der historischen Altstadt.",
       "description": "Auch diese Ferienwohnung ist ausgestattet mit einem 180 cm × 200 cm Bett, Tageslichtbad mit Dusche, WC und Waschtisch, einem Wohnzimmer mit Essbereich, Schlafsofa (168 cm × 198 cm Liegefläche) und Sat-TV sowie einer Küche mit Geschirrspülmaschine, Backofen und den üblichen Haushaltsutensilien.",
       "amenities": [
+        "📐 50 m² Wohnfläche",
         "🛏️ Bett 180 × 200 cm",
         "👥 Max. 2 Personen",
         "🍽️ Küche mit Geschirrspüler",
@@ -136,7 +160,8 @@
         "Bettwäsche und Handtücher inklusive",
         "Kostenfreier PKW-Stellplatz"
       ],
-      "available": true
+      "available": true,
+      "sizeSqm": 50
     }
   ]
 }
