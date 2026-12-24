@@ -1,4 +1,4 @@
-name: Symfony Tests
+name: Symfony Tests & Deploy
 
 on:
   push:
@@ -74,3 +74,74 @@ jobs:
           
       - name: Run PHPUnit tests
         run: php bin/phpunit
+
+  deploy:
+    name: SFTP Deploy
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Pruefe ob SFTP-Secrets hinterlegt sind
+        id: secrets-check
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+        run: |
+          if [ -n "$SFTP_HOST" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "SFTP-Secrets gefunden - Deploy wird ausgefuehrt."
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SFTP_HOST ist nicht hinterlegt - Deploy uebersprungen, nur Tests gelaufen."
+          fi
+
+      - name: Checkout code
+        if: steps.secrets-check.outputs.ok == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        if: steps.secrets-check.outputs.ok == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, gd, curl
+          coverage: none
+
+      - name: Produktions-Abhaengigkeiten installieren
+        if: steps.secrets-check.outputs.ok == 'true'
+        run: composer install --prefer-dist --no-dev --optimize-autoloader --no-progress --no-interaction
+
+      - name: Installiere lftp
+        if: steps.secrets-check.outputs.ok == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload via SFTP (Mirror)
+        if: steps.secrets-check.outputs.ok == 'true'
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_TARGET: ${{ secrets.SFTP_TARGET }}
+        run: |
+          PORT="${SFTP_PORT:-22}"
+          lftp -u "$SFTP_USER","$SFTP_PASSWORD" -p "$PORT" "sftp://$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set net:max-retries 3
+          set net:timeout 30
+          mirror --reverse --delete --verbose \
+            --exclude-glob '^\.git/' \
+            --exclude-glob '^\.github/' \
+            --exclude-glob '^\.env' \
+            --exclude-glob '^config/jwt/' \
+            --exclude-glob '^var/log/' \
+            --exclude-glob '^var/sessions/' \
+            --exclude-glob '^public/uploads/' \
+            --exclude-glob '^tests/' \
+            --exclude-glob '^website/' \
+            --exclude-glob 'phpunit.xml.dist' \
+            --exclude-glob 'phpstan.dist.neon' \
+            --exclude-glob '.env.test' \
+            . "$SFTP_TARGET"
+          EOF
